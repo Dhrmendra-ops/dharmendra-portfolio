@@ -50,9 +50,9 @@ export const GamingMouse: React.FC<GamingMouseProps> = ({
 
   const { viewport } = useThree();
   const isMobile = viewport.width < 5.5;
-  const baseX = isMobile ? -0.9 : -viewport.width * 0.24;
-  const baseY = isMobile ? 0.55 : -0.05;
-  const baseScale = isMobile ? 0.65 : 1.0;
+  const baseX = isMobile ? -viewport.width * 0.25 : -viewport.width * 0.24;
+  const baseY = isMobile ? 0.65 : -0.05;
+  const baseScale = isMobile ? THREE.MathUtils.clamp(viewport.width * 0.17, 0.42, 0.65) : 1.0;
 
   // Track global pointer for subtle cursor parallax tilt
   useEffect(() => {

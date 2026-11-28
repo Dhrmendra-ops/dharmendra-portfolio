@@ -103,7 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden px-6 pb-20 pt-20 sm:px-12 lg:px-20"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden px-4 pb-16 pt-16 sm:min-h-screen sm:px-12 sm:pb-20 sm:pt-20 lg:px-20"
     >
       {/* Thin white case-file line details */}
       <div className="pointer-events-none absolute inset-x-6 top-20 h-[1px] bg-white/20 sm:inset-x-12" />
@@ -123,14 +123,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Main split composition: Left reserved for 3D gaming mouse, Right giant "port / folio" */}
-      <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-0 sm:gap-8 lg:grid-cols-12">
         {/* Left spacer for 3D mouse visibility (and mobile height breathing room) */}
-        <div className="h-[34vh] lg:col-span-5 lg:h-[62vh]" aria-hidden="true" />
+        <div className="h-[clamp(7rem,20vh,12rem)] lg:col-span-5 lg:h-[62vh]" aria-hidden="true" />
 
         {/* Right giant editorial title */}
         <div className="flex flex-col items-start lg:col-span-7 lg:pl-4">
           <h1
-            className="font-editorial select-none text-[clamp(4.8rem,15.5vw,13.5rem)] tracking-[-0.03em] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.22)]"
+            className="font-editorial select-none text-[clamp(3.25rem,15vw,7.5rem)] tracking-[-0.04em] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.22)] sm:text-[clamp(4.8rem,15.5vw,13.5rem)] sm:tracking-[-0.03em]"
             aria-label="Portfolio — Dharmendra, Graphic designer | Station"
           >
             <span className="block">{renderWord('port', true)}</span>
@@ -151,8 +151,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Bottom case-file prompt */}
-      <div className="relative z-30 flex items-center justify-between pt-4">
-        <span className="font-mono-case text-[11px] uppercase tracking-[0.2em] text-white/65">
+      <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 pt-4">
+        <span className="font-mono-case text-[9px] uppercase tracking-[0.16em] text-white/65 sm:text-[11px] sm:tracking-[0.2em]">
           SCROLL TO OPEN DOSSIER
         </span>
         <button

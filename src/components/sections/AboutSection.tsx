@@ -143,7 +143,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
       className="relative flex min-h-screen w-full items-center overflow-hidden px-6 py-24 sm:px-12 lg:px-20"
     >
       {/* Thin white case-file grid rule */}
-      <div className="pointer-events-none absolute inset-x-6 top-12 flex items-center justify-between border-b border-white/25 pb-3 font-mono-case text-[11px] uppercase tracking-[0.22em] text-white/80 sm:inset-x-12">
+      <div className="pointer-events-none absolute inset-x-6 top-12 flex flex-col items-start gap-1 border-b border-white/25 pb-3 font-mono-case text-[11px] uppercase tracking-[0.22em] text-white/80 sm:inset-x-12 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
         <span>02 // SUSPECT DOSSIER</span>
         <span>CHARGE: CREATIVE OBSESSION</span>
       </div>
