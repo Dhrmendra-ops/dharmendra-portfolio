@@ -4,7 +4,7 @@ A scroll-driven, single-page 3D graphic design portfolio for **Dharmendra**, bui
 
 ## Tech Stack
 - **React 18 + TypeScript + Vite**
-- **React Three Fiber + @react-three/drei + Three.js** (fixed full-screen 3D canvas with lazy-loaded GLB models and automatic PNG plane fallbacks)
+- **React Three Fiber + @react-three/drei + Three.js** (fixed full-screen 3D canvas with a procedural chrome hero sculpture and lazy-loaded handcuffs GLB)
 - **GSAP + ScrollTrigger** (scrubbed 3D exits, pinned horizontal Case Files gallery, line-by-line text reveals, SVG red-string evidence drawing, and background color interpolation)
 - **Lenis** smooth scrolling
 - **Tailwind CSS v4**
@@ -17,18 +17,18 @@ A scroll-driven, single-page 3D graphic design portfolio for **Dharmendra**, bui
 ```text
 public/
 ├── models/
-│   ├── mouse.glb               # 3D gaming mouse model ("BATCH NUMBER" + "V" logo)
+│   ├── mouse.glb               # Legacy asset; no longer loaded by the hero scene
 │   └── handcuffs.glb           # Articulated 3D handcuffs (Chain, TopCuff, LowerLock, LowerJaw)
 └── assets/
     ├── dharmendra.jpg          # About section mugshot/portrait photo
-    ├── mouse-fallback.png      # Flat PNG fallback if mouse.glb fails to load
+    ├── mouse-fallback.png      # Legacy asset; no longer loaded by the hero scene
     ├── handcuffs-fallback.png  # Flat PNG fallback if handcuffs.glb fails to load
     ├── case-01.png .. 06.png   # Case study cover images
     └── Dharmendra-CV-2026.pdf  # Downloadable CV release ticket
 
 src/
 ├── components/
-│   ├── three/                  # SceneCanvas, GamingMouse, Handcuffs, ModelFallback
+│   ├── three/                  # SceneCanvas, AbstractSculpture, Handcuffs, ModelFallback
 │   ├── sections/               # HeroSection, AboutSection, WorkSection, SkillsSection, ProcessSection, ContactSection
 │   └── ui/                     # LoadingScreen, CustomCursor, Navbar, SentenceTimeline, NazarTag, CaseModal
 ├── data/portfolioData.ts       # Projects, skills, process steps, contact links
@@ -54,15 +54,13 @@ npm run preview
 
 ---
 
-## How to Replace 3D Models & Images
+## How to Customize the 3D Scene & Images
 
-### 1. Replacing the 3D Models (`/models/mouse.glb` & `/models/handcuffs.glb`)
-1. Export your models as binary **`.glb`** files (recommended triangle budget: under 50k triangles for steady 60fps).
-2. Overwrite:
-   - `public/models/mouse.glb`
-   - `public/models/handcuffs.glb`
-3. **Optional articulated unlock on handcuffs**: If your `handcuffs.glb` includes a node named `LowerJaw` pivoted at the cuff hinge, `src/components/three/Handcuffs.tsx` automatically rotates `LowerJaw` open during scroll exit and Section 6 (`POST YOUR BAIL`).
-4. **Automatic PNG Fallback**: Both models are wrapped in `ModelErrorBoundary` (`src/components/three/ModelFallback.tsx`). If either `.glb` fails to load or is missing, it seamlessly falls back to `public/assets/mouse-fallback.png` or `public/assets/handcuffs-fallback.png` on a 3D plane with the exact same pendulum, parallax, and GSAP scroll animations.
+### 1. Hero sculpture and handcuffs
+- The hero sculpture is generated procedurally in `src/components/three/AbstractSculpture.tsx`; adjust its control points and cross-section there to create a different form.
+- The handcuffs model is `public/models/handcuffs.glb`. If it includes a node named `LowerJaw` pivoted at the cuff hinge, `src/components/three/Handcuffs.tsx` rotates it open during scroll exit and the Contact section.
+- The handcuffs model uses `ModelErrorBoundary` (`src/components/three/ModelFallback.tsx`) and falls back to `public/assets/handcuffs-fallback.png` if loading fails.
+- `public/models/mouse.glb` and `public/assets/mouse-fallback.png` are retained legacy assets and are not used by the scene.
 
 ### 2. Replacing Dharmendra's Portrait & Project Covers
 - **About Portrait**: Replace `public/assets/dharmendra.jpg` (recommended 5:6 portrait ratio, e.g. `720×840`).

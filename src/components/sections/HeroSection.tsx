@@ -21,7 +21,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
 
-  // Measure the "o" in "port" so the 3D handcuffs ring anchors directly onto it
+  // Keep the 3D handcuffs ring anchored to the first O in the title.
   useEffect(() => {
     const updateAnchor = () => {
       const el = oLetterRef.current;
@@ -88,14 +88,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     word.split('').map((ch, idx) => (
       <span
         key={`${word}-${idx}`}
-        className="inline-block overflow-hidden align-bottom leading-[0.84]"
+        ref={trackO && idx === word.indexOf('O') ? oLetterRef : undefined}
+        className="hero-letter inline-block"
+        aria-hidden="true"
       >
-        <span
-          ref={trackO && ch === 'o' ? oLetterRef : undefined}
-          className="hero-letter inline-block will-change-transform"
-        >
-          {ch}
-        </span>
+        {ch}
       </span>
     ));
 
@@ -103,7 +100,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden px-4 pb-16 pt-16 sm:min-h-screen sm:px-12 sm:pb-20 sm:pt-20 lg:px-20"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between px-4 pb-16 pt-16 sm:min-h-screen sm:px-12 sm:pb-20 sm:pt-20 lg:px-20"
     >
       {/* Thin white case-file line details */}
       <div className="pointer-events-none absolute inset-x-6 top-20 h-[1px] bg-white/20 sm:inset-x-12" />
@@ -122,19 +119,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* Main split composition: Left reserved for 3D gaming mouse, Right giant "port / folio" */}
+      {/* Main split composition: Left reserved for the 3D sculpture, Right for the title */}
       <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-0 sm:gap-8 lg:grid-cols-12">
-        {/* Left spacer for 3D mouse visibility (and mobile height breathing room) */}
+        {/* Left spacer for 3D sculpture visibility (and mobile height breathing room) */}
         <div className="h-[clamp(7rem,20vh,12rem)] lg:col-span-5 lg:h-[62vh]" aria-hidden="true" />
 
-        {/* Right giant editorial title */}
-        <div className="flex flex-col items-start lg:col-span-7 lg:pl-4">
+        {/* Right title */}
+        <div className="flex min-w-0 flex-col items-start lg:col-span-7 lg:pl-4">
           <h1
-            className="font-editorial select-none text-[clamp(3.25rem,15vw,7.5rem)] tracking-[-0.04em] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.22)] sm:text-[clamp(4.8rem,15.5vw,13.5rem)] sm:tracking-[-0.03em]"
+            className="font-hero-display select-none whitespace-nowrap text-[clamp(2.375rem,7.5vw,8rem)] leading-[1.15] tracking-[-0.055em] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.22)]"
             aria-label="Portfolio — Dharmendra, Graphic designer | Station"
           >
-            <span className="block">{renderWord('port', true)}</span>
-            <span className="block">{renderWord('folio', false)}</span>
+            {renderWord('PORTFOLIO', true)}
           </h1>
 
           <p

@@ -27,6 +27,11 @@
   font-family: "Abril Fatface", "Playfair Display", Georgia, serif;
 }
 
+.font-hero-display {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+}
+
 .font-editorial-italic {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 900;

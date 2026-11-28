@@ -3,8 +3,8 @@ import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 
 // Lazy-load heavy 3D model components so initial bundle & loading screen mount immediately
-const GamingMouse = lazy(() =>
-  import('./GamingMouse').then((m) => ({ default: m.GamingMouse }))
+const AbstractSculpture = lazy(() =>
+  import('./AbstractSculpture').then((m) => ({ default: m.AbstractSculpture }))
 );
 const Handcuffs = lazy(() =>
   import('./Handcuffs').then((m) => ({ default: m.Handcuffs }))
@@ -43,7 +43,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
         />
         {/* Cool metallic fill */}
         <directionalLight position={[-5, 2, 4]} intensity={1.1} color="#e2e8f0" />
-        {/* Signature deep-red rim light around the mouse & cuffs */}
+        {/* Signature deep-red rim light around the sculpture & cuffs */}
         <spotLight
           position={[-4, -2, -2]}
           angle={0.7}
@@ -55,7 +55,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
 
         <Suspense fallback={null}>
           <Environment preset="studio" environmentIntensity={0.65} />
-          <GamingMouse introReady={introReady} reducedMotion={reducedMotion} />
+          <AbstractSculpture introReady={introReady} reducedMotion={reducedMotion} />
           <Handcuffs
             introReady={introReady}
             reducedMotion={reducedMotion}
