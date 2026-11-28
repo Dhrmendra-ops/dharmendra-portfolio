@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-jail-red: #a81010;
+    --color-taupe: #9b918a;
+    --color-ink: #111111;
+    --color-paper: #f4efe6;
+  }
+
+  html {
+    font-family: "Lexend", system-ui, -apple-system, sans-serif;
+    background-color: #a81010;
+    color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-editorial {
+  font-family: "Abril Fatface", "Playfair Display", Georgia, serif;
+}
+
+.font-editorial-italic {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.font-mono-case {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle cinema film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Custom cursor active state hides native cursor on fine pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [data-cursor] {
+    cursor: none !important;
+  }
+}
+
+/* Corkboard texture for Skills / Evidence Board */
+.corkboard-surface {
+  background-color: #3c2b1e;
+  background-image:
+    radial-gradient(rgba(255, 224, 185, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(17, 17, 17, 0.25) 1px, transparent 0);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Red textured folder surface */
+.manila-red-folder {
+  background-color: #9e0f0f;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 0);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+
+/* Ticket perforated notches */
+.ticket-notches {
+  mask-image: radial-gradient(circle at 0 50%, transparent 10px, black 11px),
+    radial-gradient(circle at 100% 50%, transparent 10px, black 11px);
+  mask-composite: intersect;
+}
+
+/* Reduced motion utility safeguards */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
