@@ -107,7 +107,7 @@ export function App() {
         aria-hidden="true"
       />
 
-      {/* Fixed full-screen lazy-loaded 3D canvas */}
+      {/* Fixed full-screen 3D canvas for the handcuffs scene */}
       <SceneCanvas
         introReady={introReady}
         reducedMotion={reducedMotion}

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDown } from 'lucide-react';
 import { NazarTag } from '../ui/NazarTag';
+import { MouseExplode } from './MouseExplode';
 
 interface HeroSectionProps {
   introReady: boolean;
@@ -100,65 +101,68 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between px-4 pb-16 pt-16 sm:min-h-screen sm:px-12 sm:pb-20 sm:pt-20 lg:px-20"
+      className="relative h-[280svh] w-full"
     >
-      {/* Thin white case-file line details */}
-      <div className="pointer-events-none absolute inset-x-6 top-20 h-[1px] bg-white/20 sm:inset-x-12" />
-      <div className="pointer-events-none absolute inset-x-6 bottom-16 h-[1px] bg-white/20 sm:inset-x-12" />
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-between px-4 pb-16 pt-16 sm:px-12 sm:pb-20 sm:pt-20 lg:px-20">
+        {/* Thin white case-file line details */}
+        <div className="pointer-events-none absolute inset-x-6 top-20 h-[1px] bg-white/20 sm:inset-x-12" />
+        <div className="pointer-events-none absolute inset-x-6 bottom-16 h-[1px] bg-white/20 sm:inset-x-12" />
 
-      {/* Top row: Nazar tag on the left, case-file intake code on the right */}
-      <div className="relative z-10 flex items-start justify-between pt-3">
-        <NazarTag reducedMotion={reducedMotion} />
+        {/* Top row: Nazar tag on the left, case-file intake code on the right */}
+        <div className="relative z-10 flex items-start justify-between pt-3">
+          <NazarTag reducedMotion={reducedMotion} />
 
-        <div
-          ref={metaRef}
-          className="hidden text-right font-mono-case text-[11px] uppercase tracking-[0.22em] text-white/75 sm:block"
-        >
-          <div>CASE FILE // DH-01</div>
-          <div className="mt-1 text-white/50">STATUS: UNDER CUSTODY</div>
-        </div>
-      </div>
-
-      {/* Main split composition: Left reserved for the 3D sculpture, Right for the title */}
-      <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-0 sm:gap-8 lg:grid-cols-12">
-        {/* Left spacer for 3D sculpture visibility (and mobile height breathing room) */}
-        <div className="h-[clamp(7rem,20vh,12rem)] lg:col-span-5 lg:h-[62vh]" aria-hidden="true" />
-
-        {/* Right title */}
-        <div className="flex min-w-0 flex-col items-start lg:col-span-7 lg:pl-4">
-          <h1
-            className="font-hero-display select-none whitespace-nowrap text-[clamp(2.375rem,7.5vw,8rem)] leading-[1.15] tracking-[-0.055em] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.22)]"
-            aria-label="Portfolio — Dharmendra, Graphic designer | Station"
+          <div
+            ref={metaRef}
+            className="hidden text-right font-mono-case text-[11px] uppercase tracking-[0.22em] text-white/75 sm:block"
           >
-            {renderWord('PORTFOLIO', true)}
-          </h1>
-
-          <p
-            ref={subtitleRef}
-            className="mt-4 flex flex-wrap items-center gap-3 text-base font-medium tracking-wide text-white/95 sm:mt-5 sm:text-xl md:text-2xl"
-          >
-            <span>Graphic designer</span>
-            <span className="inline-block h-5 w-[2px] bg-white/70" aria-hidden="true" />
-            <span className="font-mono-case text-sm uppercase tracking-[0.22em] sm:text-base">
-              Station
-            </span>
-          </p>
+            <div>CASE FILE // DH-01</div>
+            <div className="mt-1 text-white/50">STATUS: UNDER CUSTODY</div>
+          </div>
         </div>
-      </div>
 
-      {/* Bottom case-file prompt */}
-      <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 pt-4">
-        <span className="font-mono-case text-[9px] uppercase tracking-[0.16em] text-white/65 sm:text-[11px] sm:tracking-[0.2em]">
-          SCROLL TO OPEN DOSSIER
-        </span>
-        <button
-          type="button"
-          onClick={onScrollToAbout}
-          className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/20 px-4 py-1.5 font-mono-case text-xs uppercase tracking-[0.16em] text-white backdrop-blur-sm transition hover:bg-white hover:text-[#A81010]"
-        >
-          <span>Inspect File</span>
-          <ArrowDown className="h-3.5 w-3.5" />
-        </button>
+        {/* Main split composition: mouse disassembly at left, title at right */}
+        <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-5 sm:gap-8 lg:grid-cols-12">
+          <div className="mx-auto w-[min(100%,32rem)] lg:col-span-5 lg:w-full">
+            <MouseExplode reducedMotion={reducedMotion} />
+          </div>
+
+          {/* Right title */}
+          <div className="flex min-w-0 flex-col items-start lg:col-span-7 lg:pl-4">
+            <h1
+              className="font-hero-display select-none whitespace-nowrap text-[clamp(2.375rem,7.5vw,8rem)] leading-[1.15] tracking-[-0.055em] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.22)]"
+              aria-label="Portfolio — Dharmendra, Graphic designer | Station"
+            >
+              {renderWord('PORTFOLIO', true)}
+            </h1>
+
+            <p
+              ref={subtitleRef}
+              className="mt-4 flex flex-wrap items-center gap-3 text-base font-medium tracking-wide text-white/95 sm:mt-5 sm:text-xl md:text-2xl"
+            >
+              <span>Graphic designer</span>
+              <span className="inline-block h-5 w-[2px] bg-white/70" aria-hidden="true" />
+              <span className="font-mono-case text-sm uppercase tracking-[0.22em] sm:text-base">
+                Station
+              </span>
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom case-file prompt */}
+        <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 pt-4">
+          <span className="font-mono-case text-[9px] uppercase tracking-[0.16em] text-white/65 sm:text-[11px] sm:tracking-[0.2em]">
+            SCROLL TO OPEN DOSSIER
+          </span>
+          <button
+            type="button"
+            onClick={onScrollToAbout}
+            className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/20 px-4 py-1.5 font-mono-case text-xs uppercase tracking-[0.16em] text-white backdrop-blur-sm transition hover:bg-white hover:text-[#A81010]"
+          >
+            <span>Inspect File</span>
+            <ArrowDown className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
     </section>
   );

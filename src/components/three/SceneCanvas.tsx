@@ -2,10 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 
-// Lazy-load heavy 3D model components so initial bundle & loading screen mount immediately
-const AbstractSculpture = lazy(() =>
-  import('./AbstractSculpture').then((m) => ({ default: m.AbstractSculpture }))
-);
+// Lazy-load the handcuffs model so the initial bundle and loading screen mount immediately.
 const Handcuffs = lazy(() =>
   import('./Handcuffs').then((m) => ({ default: m.Handcuffs }))
 );
@@ -55,7 +52,6 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
 
         <Suspense fallback={null}>
           <Environment preset="studio" environmentIntensity={0.65} />
-          <AbstractSculpture introReady={introReady} reducedMotion={reducedMotion} />
           <Handcuffs
             introReady={introReady}
             reducedMotion={reducedMotion}
