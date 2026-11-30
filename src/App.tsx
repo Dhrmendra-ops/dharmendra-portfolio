@@ -1,7 +1,5 @@
 import { BentoPortfolio } from './components/portfolio/BentoPortfolio';
 
-export function App() {
+export default function App() {
   return <BentoPortfolio />;
 }
-
-export default App;

@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, MoveUpRight } from 'lucide-react';
 import { PortfolioProject } from '../../data/portfolioContent';
 import { ProjectVisual } from './ProjectVisual';
+import { IceOnFireSite } from '../ice-on-fire/IceOnFireSite';
 
 interface CaseStudyPageProps {
   project: PortfolioProject;
@@ -17,13 +18,16 @@ export function CaseStudyPage({
   onNext,
 }: CaseStudyPageProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const [experienceOpen, setExperienceOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     titleRef.current?.focus({ preventScroll: true });
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onBack(document.querySelector<HTMLElement>('.case-study-art') ?? document.body);
+      if (event.key === 'Escape' && !document.querySelector('[role="dialog"][aria-modal="true"]')) {
+        onBack(document.querySelector<HTMLElement>('.case-study-art') ?? document.body);
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -109,6 +113,23 @@ export function CaseStudyPage({
         <span className="section-eyebrow">04 / THE OUTCOME</span>
         <p>{project.outcome}</p>
       </section>
+
+      {project.id === 'ice-on-fire' && (
+        <section className="case-live-experience" aria-label="Ice on Fire website experience">
+          {!experienceOpen ? (
+            <div className="case-live-experience__intro">
+              <span className="section-eyebrow">05 / EXPLORE THE EXPERIENCE</span>
+              <h2>Step inside<br />Ice on Fire.</h2>
+              <p>Explore the responsive restaurant concept, from the signature menu and campaign wall to the interactive craft display and reservation flow.</p>
+              <button type="button" onClick={() => setExperienceOpen(true)}>
+                Open the full experience <ArrowUpRight size={16} />
+              </button>
+            </div>
+          ) : (
+            <IceOnFireSite embedded />
+          )}
+        </section>
+      )}
 
       <button
         className="next-project-card"

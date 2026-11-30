@@ -1,4 +1,5 @@
 import { PortfolioProject } from '../../data/portfolioContent';
+import { ICE_ASSETS } from '../../data/assets.js';
 
 export function ProjectVisual({
   project,
@@ -12,10 +13,23 @@ export function ProjectVisual({
   return (
     <div
       className={`project-visual project-visual--${project.visual}${large ? ' project-visual--large' : ''}`}
-      role="img"
-      aria-label={project.imageAlt}
+      role={project.id === 'ice-on-fire' ? undefined : 'img'}
+      aria-label={project.id === 'ice-on-fire' ? undefined : project.imageAlt}
     >
-      {artwork.type === 'poster' && (
+      {project.id === 'ice-on-fire' && (
+        <picture className="project-image-art">
+          <source type="image/webp" srcSet={ICE_ASSETS.paneerSkewers.srcSet} sizes={ICE_ASSETS.paneerSkewers.sizes} />
+          <img
+            src={ICE_ASSETS.paneerSkewers.src}
+            alt={ICE_ASSETS.paneerSkewers.alt}
+            width={ICE_ASSETS.paneerSkewers.width}
+            height={ICE_ASSETS.paneerSkewers.height}
+            loading={large ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </picture>
+      )}
+      {artwork.type === 'poster' && project.id !== 'ice-on-fire' && (
         <div className="ice-art">
           <div className="ice-art__sun" />
           <span className="ice-art__overline">{artwork.eyebrow}</span>
