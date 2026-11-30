@@ -225,7 +225,7 @@ export const CONTACT_LINKS = [
   {
     label: 'Instagram',
     handle: '@dharmendra.station',
-    href: 'https://instagram.com',
+    href: 'https://www.instagram.com/dhrmendrparaste.in?dmpr=MjI2NWgyMHdnbXlm',
   },
   {
     label: 'Behance',

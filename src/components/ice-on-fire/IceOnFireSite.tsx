@@ -687,7 +687,7 @@ function SiteFooter({ homeHref }: { homeHref: string }) {
             <span>ICE ON FIRE<small>LIVE FIRE · CRYO CRAFT</small></span>
           </a>
           <p>Smoky bites. Heavenly delights.<br />Crafted with fire, served with a chill.</p>
-          <div className="footer-socials"><a href="#instagram" aria-label="Instagram">◎</a><a href="#tiktok" aria-label="TikTok">♪</a></div>
+          <div className="footer-socials"><a href="https://www.instagram.com/dhrmendrparaste.in?dmpr=MjI2NWgyMHdnbXlm" aria-label="Instagram" target="_blank" rel="noreferrer">◎</a><a href="#tiktok" aria-label="TikTok">♪</a></div>
         </div>
         <nav className="iof-footer__nav" aria-label="Footer navigation">
           <a href="#signature-menu">Menu</a><a href="#craft">3D Studio</a><a href="#philosophy">Craft</a><a href="#reservations">Reservations</a>

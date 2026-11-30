@@ -58,7 +58,7 @@ export const PORTFOLIO_CONTENT = {
   ],
   services: ['Product design', 'Brand identity', 'Art direction', 'Prototyping'],
   socialLinks: [
-    { label: 'Instagram', href: 'https://instagram.com' },
+    { label: 'Instagram', href: 'https://www.instagram.com/dhrmendrparaste.in?dmpr=MjI2NWgyMHdnbXlm' },
     { label: 'LinkedIn', href: 'https://linkedin.com' },
     { label: 'Behance', href: 'https://behance.net' },
   ],
