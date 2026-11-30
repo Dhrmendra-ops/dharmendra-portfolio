@@ -219,8 +219,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const CONTACT_LINKS = [
   {
     label: 'Email',
-    handle: 'hello@dharmendra.design',
-    href: 'mailto:hello@dharmendra.design',
+    handle: 'dharmendraparaste80@gmail.com',
+    href: 'mailto:dharmendraparaste80@gmail.com',
   },
   {
     label: 'Instagram',

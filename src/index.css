@@ -2968,7 +2968,7 @@ video {
     "about location theme ice"
     "hero hero madhusala ice"
     "hero hero madhusala tools"
-    "clock experience sarkar contact"
+    "clock ai-tools sarkar contact"
     "booking booking sarkar contact";
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: minmax(168px, auto);
@@ -3733,104 +3733,68 @@ video {
   pointer-events: none;
 }
 
-.experience-card {
-  grid-area: experience;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.ai-tools-card {
+  grid-area: ai-tools;
 }
 
-.experience-card__top {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.ai-tools-card .card-heading > svg {
+  color: #ff5a1f;
 }
 
-.experience-card__label {
-  color: var(--portfolio-muted);
+.ai-tools-card .card-heading h2 {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.ai-tool-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.ai-tool {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-tool__mark {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ai-tool-color) 25%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ai-tool-color) 11%, var(--portfolio-card));
+  color: var(--ai-tool-color);
+  font-size: 8px;
+  font-weight: 800;
+  transition: transform .25s ease;
+}
+
+.ai-tool:hover .ai-tool__mark {
+  transform: rotate(-8deg) translateY(-2px);
+}
+
+.ai-tool > span:last-child {
+  min-width: 0;
+}
+
+.ai-tool strong,
+.ai-tool small {
+  display: block;
+}
+
+.ai-tool strong {
   font-size: 8px;
 }
 
-.experience-card__number {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  margin: 2px 0;
-}
-
-.experience-card__number strong {
-  font-size: 42px;
-  font-weight: 800;
-  letter-spacing: -.09em;
-  line-height: .9;
-}
-
-.experience-card__number > span {
-  color: #ff5a1f;
-  font-size: 19px;
-  font-weight: 800;
-}
-
-.experience-card__number small {
-  color: var(--portfolio-muted);
-  font-size: 9px;
-}
-
-.experience-ruler {
-  position: relative;
-  margin-top: 6px;
-}
-
-.experience-ruler__ticks {
-  display: flex;
-  height: 22px;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--portfolio-line);
-}
-
-.experience-ruler__ticks span {
-  width: 1px;
-  height: 6px;
-  background: #bbb9b1;
-}
-
-.experience-ruler__ticks span.long-tick {
-  height: 12px;
-}
-
-.experience-ruler__labels {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 4px;
+.ai-tool small {
+  margin-top: 2px;
   color: var(--portfolio-muted);
   font-size: 7px;
-}
-
-.experience-ruler__marker {
-  position: absolute;
-  bottom: 3px;
-  left: var(--ruler-progress);
-  width: 3px;
-  height: 19px;
-  background: #ff5a1f;
-  transition: left 1.3s cubic-bezier(.2, .75, .3, 1);
-}
-
-.experience-ruler__marker::before {
-  position: absolute;
-  top: -4px;
-  left: -3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ff5a1f;
-  content: "";
-}
-
-.experience-card > p {
-  margin: 7px 0 0;
-  color: var(--portfolio-muted);
-  font-size: 8px;
 }
 
 .tools-card {
@@ -4517,7 +4481,7 @@ video {
       "hero hero"
       "ice madhusala"
       "about location"
-      "theme experience"
+      "theme ai-tools"
       "tools clock"
       "sarkar contact"
       "booking booking";
@@ -4583,7 +4547,7 @@ video {
       "location"
       "theme"
       "madhusala"
-      "experience"
+      "ai-tools"
       "tools"
       "clock"
       "sarkar"
@@ -4626,7 +4590,7 @@ video {
 
   .location-card,
   .theme-card,
-  .experience-card,
+  .ai-tools-card,
   .tools-card,
   .clock-card,
   .booking-card {

@@ -193,44 +193,22 @@ function ThemeCard({
   );
 }
 
-function ExperienceCard({ order, reducedMotion }: { order: number; reducedMotion: boolean }) {
+function AIToolsCard({ order }: { order: number }) {
   const reveal = useReveal<HTMLElement>(order);
-  const [years, setYears] = useState(0);
-
-  useEffect(() => {
-    if (!reveal.className.includes('is-visible')) return;
-    if (reducedMotion) {
-      setYears(PORTFOLIO_CONTENT.experienceYears);
-      return;
-    }
-    const startTime = performance.now();
-    const duration = 1300;
-    let frame = 0;
-    const tick = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      setYears(Math.round(PORTFOLIO_CONTENT.experienceYears * (1 - (1 - progress) ** 3)));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [reveal.className, reducedMotion]);
-
-  const marker = Math.min((PORTFOLIO_CONTENT.experienceYears / 10) * 100, 100);
   return (
-    <article ref={reveal.ref} style={reveal.style} className={`bento-card experience-card ${reveal.className}`}>
-      <div className="experience-card__top">
-        <span className="card-eyebrow">THE EXPERIENCE</span>
-        <span className="experience-card__label">Years designing</span>
+    <article ref={reveal.ref} style={reveal.style} className={`bento-card ai-tools-card ${reveal.className}`}>
+      <div className="card-heading">
+        <div><span className="card-eyebrow">AI IN MY WORKFLOW</span><h2>AI tools I use.</h2></div>
+        <AudioLines size={18} aria-hidden="true" />
       </div>
-      <div className="experience-card__number"><strong>{years}</strong><span>+</span><small>years</small></div>
-      <div className="experience-ruler" style={{ '--ruler-progress': `${marker}%` } as CSSProperties}>
-        <div className="experience-ruler__ticks" aria-hidden="true">
-          {Array.from({ length: 11 }, (_, i) => <span key={i} className={i % 2 === 0 ? 'long-tick' : ''} />)}
-        </div>
-        <div className="experience-ruler__labels"><span>0</span><span>5</span><span>10 YEARS</span></div>
-        <span className="experience-ruler__marker" aria-hidden="true" />
+      <div className="ai-tool-list">
+        {PORTFOLIO_CONTENT.aiTools.map((tool) => (
+          <div className="ai-tool" key={tool.name}>
+            <span className="ai-tool__mark" style={{ '--ai-tool-color': tool.color } as CSSProperties}>{tool.mark}</span>
+            <span><strong>{tool.name}</strong><small>{tool.detail}</small></span>
+          </div>
+        ))}
       </div>
-      <p>Thoughtful design, from first sketch to final pixel.</p>
     </article>
   );
 }
@@ -534,7 +512,7 @@ export function BentoPortfolio() {
 
               <ProjectCard project={PORTFOLIO_CONTENT.projects[1]} order={5} returning={returningProjectId === PORTFOLIO_CONTENT.projects[1].id} reducedMotion={reducedMotion} onOpen={openProject} />
 
-              <ExperienceCard order={6} reducedMotion={reducedMotion} />
+              <AIToolsCard order={6} />
               <ToolsCard order={7} />
               <ClockCard order={8} />
 

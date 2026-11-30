@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, MoveUpRight } from 'lucide-react';
-import { PortfolioProject } from '../../data/portfolioContent';
+import { PORTFOLIO_CONTENT, PortfolioProject } from '../../data/portfolioContent';
 import { ProjectVisual } from './ProjectVisual';
 import { IceOnFireSite } from '../ice-on-fire/IceOnFireSite';
 
@@ -142,7 +142,7 @@ export function CaseStudyPage({
 
       <footer className="case-study-footer" id="case-contact">
         <span>© {new Date().getFullYear()} Dharmendra</span>
-        <a href="mailto:hello@dharmendra.design">Let’s make something good <ArrowUpRight size={14} /></a>
+        <a href={`mailto:${PORTFOLIO_CONTENT.email}`}>Let’s make something good <ArrowUpRight size={14} /></a>
       </footer>
     </main>
   );
