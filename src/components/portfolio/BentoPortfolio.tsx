@@ -136,21 +136,15 @@ function ContactCard({
         ))}
         <a className="cv-download" href={PORTFOLIO_CONTENT.resume} download>Download CV<ArrowUpRight size={12} /></a>
       </div>
-    </article>
-  );
-}
-
-function BookingCard({ order }: { order: number }) {
-  const reveal = useReveal<HTMLElement>(order);
-  return (
-    <article ref={reveal.ref} style={reveal.style} className={`bento-card booking-card ${reveal.className}`}>
-      <span className="booking-card__icon"><Clock3 size={16} /></span>
-      <span className="card-eyebrow">A QUICK HELLO</span>
-      <h2>Book a 20 min<br />intro call</h2>
-      <a href={`mailto:${PORTFOLIO_CONTENT.email}?subject=20%20minute%20intro%20call`} className="booking-button">
-        Book <ArrowUpRight size={15} />
-      </a>
-      <span className="booking-card__duration">No pressure. Just a good conversation.</span>
+      <section className="booking-card" aria-label="Book an introduction call">
+        <span className="booking-card__icon"><Clock3 size={16} /></span>
+        <span className="card-eyebrow">A QUICK HELLO</span>
+        <h3>Book a 20 min<br />intro call</h3>
+        <a href={`mailto:${PORTFOLIO_CONTENT.email}?subject=20%20minute%20intro%20call`} className="booking-button">
+          Book <ArrowUpRight size={15} />
+        </a>
+        <span className="booking-card__duration">No pressure. Just a good conversation.</span>
+      </section>
     </article>
   );
 }
@@ -225,8 +219,9 @@ export function BentoPortfolio() {
                 <span className="about-card__footer">DESIGNING WITH INTENTION <ArrowUpRight size={13} /></span>
               </article>
 
-              <section className="hero-card" id="work" aria-labelledby="hero-title">
+              <section className="hero-card" aria-labelledby="hero-title">
                 <div className="hero-copy">
+                  <span className="hero-status"><i /> Open for projects</span>
                   <span className="hero-label">BRAND VISUALS &amp; AI ADS · INDIA</span>
                   <h1 id="hero-title">
                     I build brands that <span>look as good</span> as they taste.
@@ -245,7 +240,6 @@ export function BentoPortfolio() {
                   <a className="whatsapp-link" href="https://wa.me/?text=Hi%20Dharmendra%2C%20I%27d%20like%20to%20discuss%20a%20brand%20project." target="_blank" rel="noreferrer">
                     Chat on WhatsApp <ArrowUpRight size={13} />
                   </a>
-                  <span className="hero-status"><i /> Open for projects</span>
                   <p className="hero-trust">Logos • Posters • AI Commercials • Social Media Kits</p>
                 </div>
 
@@ -286,7 +280,6 @@ export function BentoPortfolio() {
               <ToolsCard order={7} />
 
               <ContactCard order={10} onToast={showToast} />
-              <BookingCard order={11} />
             </section>
           </main>
           <footer className="site-footer">
