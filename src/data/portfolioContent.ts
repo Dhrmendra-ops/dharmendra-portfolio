@@ -14,19 +14,19 @@ export const PORTFOLIO_CONTENT = {
   introduction:
     'I shape thoughtful digital experiences and visual identities that make good ideas easier to understand, use, and remember.',
   about:
-    'Curious by nature, detail-oriented by design. I partner with people who want to make useful, distinctive things.',
+    "I'm Dharmendra, a designer from India who creates logos, posters and AI ads for restaurants and local brands. I like clean, bold work that makes food and products look irresistible.",
   tools: [
-    { name: 'Figma', mark: 'Fi', color: '#7c5cff' },
-    { name: 'Photoshop', mark: 'Ps', color: '#1473e6' },
-    { name: 'Illustrator', mark: 'Ai', color: '#e88918' },
-    { name: 'After Effects', mark: 'Ae', color: '#8a6cff' },
-    { name: 'Framer', mark: 'Fr', color: '#171717' },
-    { name: 'Procreate', mark: 'Pr', color: '#e56a78' },
+    { name: 'Figma', mark: 'Fi', color: '#5B1F2B' },
+    { name: 'Photoshop', mark: 'Ps', color: '#5B1F2B' },
+    { name: 'Illustrator', mark: 'Ai', color: '#5B1F2B' },
+    { name: 'After Effects', mark: 'Ae', color: '#5B1F2B' },
+    { name: 'Framer', mark: 'Fr', color: '#5B1F2B' },
+    { name: 'Procreate', mark: 'Pr', color: '#5B1F2B' },
   ],
   aiTools: [
-    { name: 'Claude', mark: 'Cl', detail: 'AI assistant', color: '#cc785c' },
-    { name: 'Antigravity', mark: 'Ag', detail: 'AI-powered development', color: '#6374f2' },
-    { name: 'n8n', mark: 'n8n', detail: 'Workflow automation', color: '#ea4b71' },
+    { name: 'Claude', mark: 'Cl', detail: 'AI assistant', color: '#5B1F2B' },
+    { name: 'Antigravity', mark: 'Ag', detail: 'AI-powered development', color: '#5B1F2B' },
+    { name: 'n8n', mark: 'n8n', detail: 'Workflow automation', color: '#5B1F2B' },
   ],
   services: ['Product design', 'Brand identity', 'Art direction', 'Prototyping'],
   socialLinks: [
