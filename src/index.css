@@ -2817,7 +2817,7 @@ video {
 }
 
 .portfolio-shell {
-  --portfolio-bg: #efefed;
+  --portfolio-bg: #f7f5f2;
   --portfolio-card: #fff;
   --portfolio-text: #171717;
   --portfolio-muted: #777771;
@@ -2845,7 +2845,7 @@ video {
   top: 0;
   display: flex;
   width: min(1280px, calc(100% - 64px));
-  min-height: 72px;
+  min-height: 76px;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -2894,9 +2894,39 @@ video {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 28px;
   color: var(--portfolio-muted);
   font-size: 10px;
+}
+
+.header-cta {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #ff5a1f;
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.header-cta:hover {
+  transform: translateY(-2px);
+  background: #e94e18;
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 50%;
+  background: var(--portfolio-card);
 }
 
 .main-nav a {
@@ -2948,10 +2978,10 @@ video {
 .bento-grid {
   display: grid;
   grid-template-areas:
-    "about ai-tools ai-tools tools"
-    "hero hero hero tools"
-    "hero hero hero contact"
-    "booking booking booking contact";
+    "hero hero hero hero"
+    "marquee marquee marquee marquee"
+    "about ai-tools tools tools"
+    "booking booking tools contact";
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: minmax(168px, auto);
   gap: 16px;
@@ -3476,100 +3506,330 @@ video {
 
 .hero-card {
   grid-area: hero;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(23px, 3vw, 40px);
-  background:
-    radial-gradient(circle at 90% 15%, rgb(255 90 31 / 10%), transparent 14rem),
-    var(--portfolio-card);
+  display: grid;
+  min-height: 620px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, .92fr);
+  align-items: center;
+  gap: 30px;
+  padding: clamp(38px, 5vw, 72px);
+  overflow: hidden;
+  background: var(--portfolio-card);
 }
 
-.hero-card__mark {
-  position: absolute;
-  top: 19px;
-  right: 22px;
-  color: #cac9c1;
-  font-size: 19px;
+.hero-label {
+  display: block;
+  color: #6f6d67;
+  font-size: 10px;
   font-weight: 800;
-}
-
-.hero-card__mark span {
-  color: #ff5a1f;
+  letter-spacing: .14em;
 }
 
 .hero-card h1 {
-  max-width: 580px;
-  margin: 17px 0 10px;
-  font-size: clamp(31px, 4vw, 51px);
+  max-width: 690px;
+  margin: 21px 0 18px;
+  font-size: clamp(64px, 6.2vw, 88px);
   font-weight: 800;
-  letter-spacing: -.075em;
-  line-height: 1.02;
+  letter-spacing: -.065em;
+  line-height: .96;
+  animation: hero-rise .6s cubic-bezier(.2,.75,.3,1) both;
 }
 
-.hero-rotating-word {
-  display: inline-block;
+.hero-card h1 span {
   color: #ff5a1f;
-  animation: word-swap .35s ease both;
 }
 
 .hero-card__intro {
-  max-width: 490px;
+  max-width: 520px;
   margin: 0;
-  color: var(--portfolio-muted);
-  font-size: 10px;
+  color: #696860;
+  font-size: 16px;
   line-height: 1.7;
 }
 
-.hero-card__pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 15px;
-}
-
-.glass-pill {
+.hero-actions {
   display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.hero-primary,
+.hero-secondary {
+  display: inline-flex;
+  min-height: 50px;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border: 1px solid var(--portfolio-line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--portfolio-card) 75%, transparent);
-  color: var(--portfolio-muted);
-  font-size: 8px;
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
+  justify-content: center;
+  gap: 9px;
+  padding: 0 19px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .22s ease, background .22s ease, border-color .22s ease;
 }
 
-.pill-dot--orange {
+.hero-primary {
   background: #ff5a1f;
+  color: #fff !important;
+  box-shadow: 0 10px 24px rgb(255 90 31 / 18%);
 }
 
-.hero-card__services {
-  margin-top: 14px;
-  color: var(--portfolio-muted);
-  font-size: 8px;
+.hero-primary svg,
+.hero-secondary svg {
+  transition: transform .22s ease;
 }
 
-.hero-card__scroll {
-  position: absolute;
-  right: 20px;
-  bottom: 17px;
+.hero-primary:hover,
+.hero-secondary:hover {
+  transform: translateY(-3px);
+}
+
+.hero-primary:hover svg,
+.hero-secondary:hover svg {
+  transform: translateX(4px);
+}
+
+.hero-secondary {
+  border: 1px solid #d8d5ce;
+  background: transparent;
+  color: var(--portfolio-text) !important;
+}
+
+.whatsapp-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #ff5a1f !important;
-  font-size: 8px;
+  margin: 15px 0 0 14px;
+  border-bottom: 1px solid #b7b4ac;
+  color: #55544f !important;
+  font-size: 11px;
   font-weight: 700;
 }
 
-.hero-card__decor {
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  color: #4d4e49;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hero-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #44bd75;
+  box-shadow: 0 0 0 4px rgb(68 189 117 / 10%);
+}
+
+.hero-trust {
+  margin: 12px 0 0;
+  color: #9a9891;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.hero-collage {
+  position: relative;
+  height: 490px;
+  perspective: 900px;
+}
+
+.hero-work {
   position: absolute;
-  right: 13%;
-  bottom: 15%;
-  color: rgb(255 90 31 / 9%);
-  font-size: clamp(65px, 9vw, 110px);
-  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 230px;
+  height: 315px;
+  padding: 20px;
+  border-radius: 24px;
+  box-shadow: 0 24px 55px rgb(27 24 20 / 16%);
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.75,.3,1);
+  animation: card-float 4.8s ease-in-out infinite;
+}
+
+.hero-work:hover {
+  transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+}
+
+.collage-eyebrow {
+  position: relative;
+  z-index: 2;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.hero-work strong {
+  position: relative;
+  z-index: 2;
+  font-size: 27px;
+  line-height: .88;
+  letter-spacing: -.07em;
+}
+
+.hero-work--soniq {
+  top: 35px;
+  left: 18px;
+  z-index: 2;
+  transform: rotate(-7deg);
+  background: #ebe4d7;
+  color: #171717;
+  animation-delay: -.8s;
+}
+
+.soniq-headphone {
+  position: absolute;
+  top: 70px;
+  left: 67px;
+  width: 105px;
+  height: 130px;
+  border: 15px solid #ff5a1f;
+  border-bottom: 0;
+  border-radius: 70px 70px 12px 12px;
+  transform: rotate(8deg);
+}
+
+.soniq-headphone i {
+  position: absolute;
+  bottom: -12px;
+  width: 28px;
+  height: 62px;
+  border-radius: 14px;
+  background: #171717;
+}
+
+.soniq-headphone i:first-child { left: -28px; }
+.soniq-headphone i:last-child { right: -28px; }
+
+.hero-work--ice {
+  top: 112px;
+  right: -5px;
+  z-index: 3;
+  height: 330px;
+  transform: rotate(7deg);
+  background: #d94527;
+  color: #fff7e8;
+  animation-delay: -2.2s;
+}
+
+.ice-bowl {
+  position: absolute;
+  top: 87px;
+  left: 43px;
+  width: 145px;
+  height: 92px;
+  border-radius: 12px 12px 70px 70px;
+  background: #fff6df;
+  border: 8px solid #171717;
+  transform: rotate(-4deg);
+}
+
+.ice-bowl i {
+  position: absolute;
+  top: -42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffcf45;
+  border: 5px solid #171717;
+}
+
+.ice-bowl i:nth-child(1) { left: 9px; }
+.ice-bowl i:nth-child(2) { left: 48px; background: #76a96d; }
+.ice-bowl i:nth-child(3) { right: 8px; background: #ff8061; }
+
+.hero-work--sarkar {
+  bottom: -8px;
+  left: 30px;
+  z-index: 4;
+  width: 205px;
+  height: 275px;
+  transform: rotate(-2deg);
+  background: #201c18;
+  color: #edc98a;
+  animation-delay: -3.4s;
+}
+
+.perfume-bottle {
+  position: absolute;
+  top: 66px;
+  left: 58px;
+  width: 88px;
+  height: 138px;
+  border: 1px solid rgb(237 201 138 / 55%);
+  border-radius: 18px 18px 28px 28px;
+  background: rgb(157 88 38 / 75%);
+  box-shadow: inset 12px 0 20px rgb(255 206 130 / 18%);
+}
+
+.perfume-bottle i {
+  position: absolute;
+  top: -42px;
+  left: 25px;
+  width: 38px;
+  height: 44px;
+  border-radius: 6px 6px 2px 2px;
+  background: #d5b473;
+}
+
+.perfume-bottle b {
+  position: absolute;
+  top: 58px;
+  left: 25px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #edc98a;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.hero-marquee {
+  grid-area: marquee;
+  min-height: 54px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #171717;
+  color: #fff;
+}
+
+.hero-marquee div {
+  display: flex;
+  width: max-content;
+  min-height: 54px;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.hero-marquee i {
+  color: #ff5a1f;
+  font-style: normal;
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
 }
 
 .ai-tools-card {
@@ -4229,6 +4489,7 @@ video {
   .bento-grid {
     grid-template-areas:
       "hero hero"
+      "marquee marquee"
       "about ai-tools"
       "tools tools"
       "booking contact";
@@ -4237,7 +4498,16 @@ video {
   }
 
   .hero-card {
-    min-height: 330px;
+    min-height: 560px;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-collage {
+    height: 430px;
+  }
+
+  .hero-card h1 {
+    font-size: clamp(54px, 8vw, 74px);
   }
 
   .case-study-page {
@@ -4253,19 +4523,42 @@ video {
   }
 
   .main-nav {
-    gap: 12px;
-    font-size: 8px;
+    position: absolute;
+    top: 69px;
+    right: 0;
+    display: none;
+    width: 190px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 16px;
+    background: var(--portfolio-card);
+    box-shadow: 0 16px 40px rgb(20 20 20 / 10%);
+  }
+
+  .main-nav--open {
+    display: flex;
+  }
+
+  .main-nav a {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 9px;
+    font-size: 11px;
   }
 
   .main-nav a span {
     display: none;
   }
 
-  .availability-pill {
-    min-height: 27px;
-    gap: 5px;
-    padding-inline: 8px;
-    font-size: 8px;
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
   }
 
   .portfolio-main,
@@ -4280,6 +4573,7 @@ video {
   .bento-grid {
     grid-template-areas:
       "hero"
+      "marquee"
       "about"
       "ai-tools"
       "tools"
@@ -4297,17 +4591,120 @@ video {
   }
 
   .hero-card {
-    min-height: 340px;
-    padding: 23px;
+    min-height: 680px;
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 28px 20px 16px;
   }
 
   .hero-card h1 {
-    font-size: clamp(33px, 9vw, 48px);
+    margin-top: 16px;
+    font-size: clamp(40px, 12vw, 48px);
+    line-height: .98;
   }
 
   .hero-card__services {
     max-width: 85%;
     line-height: 1.6;
+  }
+
+  .hero-card__intro {
+    max-width: 380px;
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    min-height: 46px;
+  }
+
+  .whatsapp-link {
+    display: flex;
+    width: fit-content;
+    margin: 14px 0 0;
+  }
+
+  .hero-status {
+    display: flex;
+  }
+
+  .hero-collage {
+    height: 280px;
+  }
+
+  .hero-work {
+    width: 150px;
+    height: 210px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .hero-work strong {
+    font-size: 18px;
+  }
+
+  .hero-work--soniq {
+    top: 14px;
+    left: 8px;
+  }
+
+  .hero-work--ice {
+    top: 52px;
+    right: 0;
+    height: 220px;
+  }
+
+  .hero-work--sarkar {
+    bottom: -10px;
+    left: 46px;
+    width: 138px;
+    height: 190px;
+  }
+
+  .soniq-headphone {
+    top: 50px;
+    left: 48px;
+    width: 65px;
+    height: 82px;
+    border-width: 10px;
+  }
+
+  .soniq-headphone i {
+    width: 18px;
+    height: 42px;
+  }
+
+  .soniq-headphone i:first-child { left: -18px; }
+  .soniq-headphone i:last-child { right: -18px; }
+
+  .ice-bowl {
+    top: 58px;
+    left: 26px;
+    width: 95px;
+    height: 62px;
+  }
+
+  .perfume-bottle {
+    top: 48px;
+    left: 38px;
+    width: 62px;
+    height: 94px;
+  }
+
+  .perfume-bottle i {
+    top: -31px;
+    left: 17px;
+    width: 28px;
+    height: 32px;
+  }
+
+  .perfume-bottle b {
+    top: 36px;
+    left: 16px;
   }
 
   .about-card {

@@ -7,8 +7,10 @@ import {
   Image,
   Layers3,
   Mail,
+  Menu,
   PanelsTopLeft,
   PenTool,
+  X,
 } from 'lucide-react';
 import {
   CSSProperties,
@@ -17,7 +19,6 @@ import {
   useRef,
   useState,
 } from 'react';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { PORTFOLIO_CONTENT } from '../../data/portfolioContent';
 
 type RevealStyle = CSSProperties & { '--reveal-order': number };
@@ -78,7 +79,7 @@ function AIToolsCard({ order }: { order: number }) {
 function ToolsCard({ order }: { order: number }) {
   const reveal = useReveal<HTMLElement>(order);
   return (
-    <article ref={reveal.ref} style={reveal.style} className={`bento-card tools-card ${reveal.className}`}>
+    <article id="services" ref={reveal.ref} style={reveal.style} className={`bento-card tools-card ${reveal.className}`}>
       <div className="card-heading">
         <div><span className="card-eyebrow">IN THE TOOLKIT</span><h2>Tools I reach for.</h2></div>
         <Layers3 size={18} aria-hidden="true" />
@@ -155,20 +156,10 @@ function BookingCard({ order }: { order: number }) {
 }
 
 export function BentoPortfolio() {
-  const reducedMotion = useReducedMotion();
   const [toast, setToast] = useState('');
-  const [wordIndex, setWordIndex] = useState(0);
-  const heroReveal = useReveal<HTMLElement>(3);
+  const [menuOpen, setMenuOpen] = useState(false);
   const aboutReveal = useReveal<HTMLElement>(0);
   const toastTimer = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setWordIndex((index) => (index + 1) % PORTFOLIO_CONTENT.rotatingWords.length);
-    }, 2200);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion]);
 
   useEffect(() => {
     document.title = 'Dharmendra — Independent UI/UX & Visual Designer';
@@ -198,14 +189,24 @@ export function BentoPortfolio() {
           <span className="brand-symbol">d.</span>
           <span className="brand-name">{PORTFOLIO_CONTENT.name}<small>DESIGNER / ART DIRECTOR</small></span>
         </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+        <nav className={`main-nav${menuOpen ? ' main-nav--open' : ''}`} aria-label="Main navigation">
+          <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
-        <a className="availability-pill" href={`mailto:${PORTFOLIO_CONTENT.email}`}>
-          <span className="availability-dot" /> Open to work
+        <a className="header-cta" href={`mailto:${PORTFOLIO_CONTENT.email}?subject=Let%27s%20start%20a%20project`}>
+          Let&apos;s talk <ArrowUpRight size={15} />
         </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </header>
 
       <main className="portfolio-main" id="home">
@@ -224,24 +225,62 @@ export function BentoPortfolio() {
                 <span className="about-card__footer">DESIGNING WITH INTENTION <ArrowUpRight size={13} /></span>
               </article>
 
-              <article ref={heroReveal.ref} style={heroReveal.style} className={`bento-card hero-card ${heroReveal.className}`}>
-                <span className="hero-card__mark" aria-hidden="true">d<span>.</span></span>
-                <span className="card-eyebrow">INDEPENDENT DESIGNER / INDIA</span>
-                <h1>
-                  Hi, I’m Dharmendra.<br />
-                  I design <span className="hero-rotating-word" key={PORTFOLIO_CONTENT.rotatingWords[wordIndex]}>
-                    {PORTFOLIO_CONTENT.rotatingWords[wordIndex]}
-                  </span><br />interfaces.
-                </h1>
-                <p className="hero-card__intro">{PORTFOLIO_CONTENT.introduction}</p>
-                <div className="hero-card__pills">
-                  <span className="glass-pill"><i className="pill-dot pill-dot--orange" /> Currently: independent</span>
-                  <span className="glass-pill"><i className="pill-dot pill-dot--green" /> Open to work</span>
+              <section className="hero-card" id="work" aria-labelledby="hero-title">
+                <div className="hero-copy">
+                  <span className="hero-label">BRAND VISUALS &amp; AI ADS · INDIA</span>
+                  <h1 id="hero-title">
+                    I build brands that <span>look as good</span> as they taste.
+                  </h1>
+                  <p className="hero-card__intro">
+                    Logos, posters and AI commercials for restaurants and local brands that want to stand out.
+                  </p>
+                  <div className="hero-actions">
+                    <a className="hero-primary" href={`mailto:${PORTFOLIO_CONTENT.email}?subject=I%27d%20like%20to%20start%20a%20project`}>
+                      Start a project <ArrowUpRight size={17} />
+                    </a>
+                    <a className="hero-secondary" href="#services">
+                      View work <ArrowDownRight size={17} />
+                    </a>
+                  </div>
+                  <a className="whatsapp-link" href="https://wa.me/?text=Hi%20Dharmendra%2C%20I%27d%20like%20to%20discuss%20a%20brand%20project." target="_blank" rel="noreferrer">
+                    Chat on WhatsApp <ArrowUpRight size={13} />
+                  </a>
+                  <span className="hero-status"><i /> Open for projects</span>
+                  <p className="hero-trust">Logos • Posters • AI Commercials • Social Media Kits</p>
                 </div>
-                <span className="hero-card__services">{PORTFOLIO_CONTENT.services.join(' · ')}</span>
-                <a className="hero-card__scroll" href="#work">Explore work <ArrowDownRight size={15} /></a>
-                <span className="hero-card__decor" aria-hidden="true">✳</span>
-              </article>
+
+                <div className="hero-collage" aria-label="Selected brand work">
+                  <article className="hero-work hero-work--soniq" aria-label="SONIQ headphone poster">
+                    <span className="collage-eyebrow">SONIQ / 2026</span>
+                    <div className="soniq-headphone" aria-hidden="true"><i /><i /></div>
+                    <strong>HEAR<br />BEYOND.</strong>
+                  </article>
+                  <article className="hero-work hero-work--ice" aria-label="Ice on Fire food poster">
+                    <span className="collage-eyebrow">ICE ON FIRE</span>
+                    <div className="ice-bowl" aria-hidden="true"><i /><i /><i /></div>
+                    <strong>HOT<br />MEETS COLD</strong>
+                  </article>
+                  <article className="hero-work hero-work--sarkar" aria-label="Sarkar Regal perfume visual">
+                    <span className="collage-eyebrow">SARKAR REGAL</span>
+                    <div className="perfume-bottle" aria-hidden="true"><i /><b>SR</b></div>
+                    <strong>SCENT OF<br />PRESENCE</strong>
+                  </article>
+                </div>
+              </section>
+              <div className="hero-marquee" aria-label="Design services">
+                <div>
+                  <span>Brand Identity</span><i>•</i>
+                  <span>Poster Design</span><i>•</i>
+                  <span>AI Ads</span><i>•</i>
+                  <span>Logo Design</span><i>•</i>
+                  <span>Social Media</span><i>•</i>
+                  <span>Brand Identity</span><i>•</i>
+                  <span>Poster Design</span><i>•</i>
+                  <span>AI Ads</span><i>•</i>
+                  <span>Logo Design</span><i>•</i>
+                  <span>Social Media</span><i>•</i>
+                </div>
+              </div>
 
               <AIToolsCard order={6} />
               <ToolsCard order={7} />
