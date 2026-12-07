@@ -2830,15 +2830,6 @@ video {
   transition: background .4s ease, color .4s ease;
 }
 
-.portfolio-shell--dark {
-  --portfolio-bg: #111211;
-  --portfolio-card: #1b1c1a;
-  --portfolio-text: #f2f1ed;
-  --portfolio-muted: #aaa9a1;
-  --portfolio-line: rgb(255 255 255 / 10%);
-  --portfolio-shadow: 0 15px 45px rgb(0 0 0 / 22%);
-}
-
 .portfolio-shell a {
   color: inherit;
 }
@@ -2957,9 +2948,9 @@ video {
 .bento-grid {
   display: grid;
   grid-template-areas:
-    "about location theme ai-tools"
-    "hero hero tools ai-tools"
-    "hero hero tools contact"
+    "about ai-tools ai-tools tools"
+    "hero hero hero tools"
+    "hero hero hero contact"
     "booking booking booking contact";
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: minmax(168px, auto);
@@ -2982,10 +2973,6 @@ video {
 .bento-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 45px rgb(20 20 20 / 10%);
-}
-
-.portfolio-shell--dark .bento-card:hover {
-  box-shadow: 0 18px 45px rgb(0 0 0 / 33%);
 }
 
 .about-card {
@@ -3052,138 +3039,11 @@ video {
   color: #ff5a1f;
 }
 
-.location-card {
-  grid-area: location;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #22231f;
-  color: #f9f8f2;
-}
-
 .card-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-}
-
-.location-card .card-eyebrow {
-  color: #c1c0b9;
-}
-
-.location-pin {
-  color: #ff5a1f;
-  font-size: 20px;
-}
-
-.location-route {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-}
-
-.location-route__path {
-  position: relative;
-  height: 34px;
-}
-
-.location-route__path svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.location-route__path path {
-  fill: none;
-  stroke: rgb(255 255 255 / 45%);
-  stroke-dasharray: 2 4;
-  stroke-width: 1.4;
-}
-
-.location-route__plane {
-  position: absolute;
-  top: 2px;
-  left: 0;
-  color: #ff5a1f;
-  animation: route-flight 5s ease-in-out infinite;
-}
-
-.location-caption {
-  color: #b6b5ad;
-  font-size: 8px;
-}
-
-.theme-card {
-  grid-area: theme;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #f5ede1;
-  color: #29231d;
-}
-
-.portfolio-shell--dark .theme-card {
-  background: #252521;
-  color: var(--portfolio-text);
-}
-
-.theme-card .card-eyebrow {
-  color: #887b6d;
-}
-
-.theme-card h2 {
-  margin: 12px 0 5px;
-  font-size: 18px;
-  letter-spacing: -.06em;
-}
-
-.theme-card p {
-  margin: 0;
-  color: #84796c;
-  font-size: 8px;
-}
-
-.theme-switch {
-  position: relative;
-  display: flex;
-  width: 57px;
-  height: 29px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 7px;
-  border: 0;
-  border-radius: 999px;
-  background: #25231f;
-  cursor: pointer;
-}
-
-.theme-switch__sun,
-.theme-switch__moon {
-  position: relative;
-  z-index: 1;
-  color: #ffcd69;
-}
-
-.theme-switch__moon {
-  color: #c3d7ff;
-}
-
-.theme-switch__thumb {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: #ff5a1f;
-  transition: transform .35s cubic-bezier(.2, .75, .3, 1);
-}
-
-.theme-switch--dark .theme-switch__thumb {
-  transform: translateX(28px);
 }
 
 .project-card {
@@ -4369,8 +4229,7 @@ video {
   .bento-grid {
     grid-template-areas:
       "hero hero"
-      "about location"
-      "theme ai-tools"
+      "about ai-tools"
       "tools tools"
       "booking contact";
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4422,8 +4281,6 @@ video {
     grid-template-areas:
       "hero"
       "about"
-      "location"
-      "theme"
       "ai-tools"
       "tools"
       "contact"
@@ -4457,8 +4314,6 @@ video {
     min-height: 175px;
   }
 
-  .location-card,
-  .theme-card,
   .ai-tools-card,
   .tools-card,
   .booking-card {

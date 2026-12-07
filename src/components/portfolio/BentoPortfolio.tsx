@@ -7,11 +7,8 @@ import {
   Image,
   Layers3,
   Mail,
-  Moon,
   PanelsTopLeft,
   PenTool,
-  Plane,
-  Sun,
 } from 'lucide-react';
 import {
   CSSProperties,
@@ -57,61 +54,6 @@ function useReveal<T extends HTMLElement>(order: number) {
 }
 
 const TOOL_ICONS = [Figma, Image, PenTool, AudioLines, PanelsTopLeft, Layers3];
-function LocationCard({ order }: { order: number }) {
-  const reveal = useReveal<HTMLElement>(order);
-  return (
-    <article ref={reveal.ref} style={reveal.style} className={`bento-card location-card ${reveal.className}`}>
-      <div className="card-heading">
-        <span className="card-eyebrow">BASE / REMOTE</span>
-        <span className="location-pin" aria-hidden="true">⌖</span>
-      </div>
-      <div className="location-route">
-        <strong>{PORTFOLIO_CONTENT.location.from}</strong>
-        <span className="location-route__path" aria-hidden="true">
-          <svg viewBox="0 0 300 68" preserveAspectRatio="none">
-            <path d="M 12 54 C 77 5, 223 5, 288 54" />
-          </svg>
-          <Plane className="location-route__plane" size={17} fill="currentColor" />
-        </span>
-        <strong>{PORTFOLIO_CONTENT.location.to}</strong>
-      </div>
-      <span className="location-caption">Working across time zones, based in India.</span>
-    </article>
-  );
-}
-
-function ThemeCard({
-  order,
-  darkMode,
-  onToggle,
-}: {
-  order: number;
-  darkMode: boolean;
-  onToggle: () => void;
-}) {
-  const reveal = useReveal<HTMLElement>(order);
-  return (
-    <article ref={reveal.ref} style={reveal.style} className={`bento-card theme-card ${reveal.className}`}>
-      <div>
-        <span className="card-eyebrow">A LITTLE ATMOSPHERE</span>
-        <h2>{darkMode ? 'After hours.' : 'Good morning.'}</h2>
-        <p>{darkMode ? 'A softer look for late-night browsing.' : 'A little light makes everything better.'}</p>
-      </div>
-      <button
-        className={`theme-switch${darkMode ? ' theme-switch--dark' : ''}`}
-        type="button"
-        role="switch"
-        aria-checked={darkMode}
-        aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
-        onClick={onToggle}
-      >
-        <Sun className="theme-switch__sun" size={16} />
-        <Moon className="theme-switch__moon" size={15} />
-        <span className="theme-switch__thumb" />
-      </button>
-    </article>
-  );
-}
 
 function AIToolsCard({ order }: { order: number }) {
   const reveal = useReveal<HTMLElement>(order);
@@ -214,7 +156,6 @@ function BookingCard({ order }: { order: number }) {
 
 export function BentoPortfolio() {
   const reducedMotion = useReducedMotion();
-  const [darkMode, setDarkMode] = useState(false);
   const [toast, setToast] = useState('');
   const [wordIndex, setWordIndex] = useState(0);
   const heroReveal = useReveal<HTMLElement>(3);
@@ -247,7 +188,7 @@ export function BentoPortfolio() {
   }, []);
 
   return (
-    <div className={`portfolio-shell${darkMode ? ' portfolio-shell--dark' : ''}`}>
+    <div className="portfolio-shell">
       <header className="site-header">
         <a
           className="brand-mark"
@@ -282,10 +223,6 @@ export function BentoPortfolio() {
                 </div>
                 <span className="about-card__footer">DESIGNING WITH INTENTION <ArrowUpRight size={13} /></span>
               </article>
-
-              <LocationCard order={1} />
-
-              <ThemeCard order={2} darkMode={darkMode} onToggle={() => setDarkMode((value) => !value)} />
 
               <article ref={heroReveal.ref} style={heroReveal.style} className={`bento-card hero-card ${heroReveal.className}`}>
                 <span className="hero-card__mark" aria-hidden="true">d<span>.</span></span>
