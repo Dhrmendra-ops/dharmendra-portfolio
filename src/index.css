@@ -2957,9 +2957,8 @@ video {
 .bento-grid {
   display: grid;
   grid-template-areas:
-    "about location theme ice"
     "about location theme ai-tools"
-    "hero hero clock ai-tools"
+    "hero hero tools ai-tools"
     "hero hero tools contact"
     "booking booking booking contact";
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3781,13 +3780,11 @@ video {
   grid-area: tools;
 }
 
-.tools-card .card-heading > svg,
-.clock-card .card-heading > svg {
+.tools-card .card-heading > svg {
   color: #ff5a1f;
 }
 
-.tools-card .card-heading h2,
-.clock-card .card-heading h2 {
+.tools-card .card-heading h2 {
   margin-top: 5px;
   font-size: 14px;
 }
@@ -3822,90 +3819,6 @@ video {
   border-radius: 6px;
   background: color-mix(in srgb, var(--tool-color) 13%, var(--portfolio-card));
   color: var(--tool-color);
-}
-
-.clock-card {
-  grid-area: clock;
-}
-
-.clock-card__body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-  margin-top: 13px;
-}
-
-.analog-clock {
-  position: relative;
-  width: 95px;
-  height: 95px;
-  flex: 0 0 auto;
-  border: 1px solid var(--portfolio-line);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--portfolio-bg) 70%, var(--portfolio-card));
-}
-
-.analog-clock__tick {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1px;
-  height: 5px;
-  background: #aaa79e;
-  transform-origin: 50% 0;
-}
-
-.analog-clock__hand {
-  position: absolute;
-  bottom: 50%;
-  left: 50%;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--portfolio-text);
-  transform-origin: 50% 100%;
-}
-
-.analog-clock__hand--hour {
-  height: 25px;
-}
-
-.analog-clock__hand--minute {
-  height: 34px;
-  width: 1.5px;
-}
-
-.analog-clock__hand--second {
-  height: 38px;
-  width: 1px;
-  background: #ff5a1f;
-}
-
-.analog-clock__center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ff5a1f;
-  transform: translate(-50%, -50%);
-}
-
-.clock-card__digits strong,
-.clock-card__digits span {
-  display: block;
-}
-
-.clock-card__digits strong {
-  font-size: 15px;
-  letter-spacing: -.05em;
-}
-
-.clock-card__digits span {
-  margin-top: 5px;
-  color: var(--portfolio-muted);
-  font-size: 7px;
 }
 
 .contact-card {
@@ -4458,7 +4371,7 @@ video {
       "hero hero"
       "about location"
       "theme ai-tools"
-      "tools clock"
+      "tools tools"
       "booking contact";
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: minmax(190px, auto);
@@ -4513,7 +4426,6 @@ video {
       "theme"
       "ai-tools"
       "tools"
-      "clock"
       "contact"
       "booking";
     grid-template-columns: minmax(0, 1fr);
@@ -4549,7 +4461,6 @@ video {
   .theme-card,
   .ai-tools-card,
   .tools-card,
-  .clock-card,
   .booking-card {
     min-height: 180px;
   }

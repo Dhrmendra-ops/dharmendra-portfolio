@@ -158,60 +158,6 @@ function ToolsCard({ order }: { order: number }) {
   );
 }
 
-function getZonedClock(now: Date, timeZone: string) {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone,
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(now);
-  const getPart = (type: Intl.DateTimeFormatPartTypes) =>
-    Number(parts.find((part) => part.type === type)?.value ?? 0);
-  return { hour: getPart('hour'), minute: getPart('minute'), second: getPart('second') };
-}
-
-function ClockCard({ order }: { order: number }) {
-  const reveal = useReveal<HTMLElement>(order);
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const interval = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  const { hour, minute, second } = getZonedClock(now, PORTFOLIO_CONTENT.location.timezone);
-  const digitalTime = new Intl.DateTimeFormat('en-US', {
-    timeZone: PORTFOLIO_CONTENT.location.timezone,
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  }).format(now);
-
-  return (
-    <article ref={reveal.ref} style={reveal.style} className={`bento-card clock-card ${reveal.className}`}>
-      <div className="card-heading">
-        <div><span className="card-eyebrow">LOCAL TIME</span><h2>{PORTFOLIO_CONTENT.location.timezoneLabel}</h2></div>
-        <Clock3 size={17} aria-hidden="true" />
-      </div>
-      <div className="clock-card__body">
-        <div className="analog-clock" role="img" aria-label={`Current time ${digitalTime} in India`}>
-          {Array.from({ length: 12 }, (_, index) => (
-            <span className="analog-clock__tick" key={index} style={{ transform: `rotate(${index * 30}deg) translateY(-48px)` }} />
-          ))}
-          <span className="analog-clock__hand analog-clock__hand--hour" style={{ transform: `translateX(-50%) rotate(${(hour % 12) * 30 + minute * 0.5}deg)` }} />
-          <span className="analog-clock__hand analog-clock__hand--minute" style={{ transform: `translateX(-50%) rotate(${minute * 6 + second * 0.1}deg)` }} />
-          <span className="analog-clock__hand analog-clock__hand--second" style={{ transform: `translateX(-50%) rotate(${second * 6}deg)` }} />
-          <span className="analog-clock__center" />
-        </div>
-        <div className="clock-card__digits">
-          <strong>{digitalTime}</strong>
-          <span>India Standard Time</span>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function ContactCard({
   order,
   onToast,
@@ -362,7 +308,6 @@ export function BentoPortfolio() {
 
               <AIToolsCard order={6} />
               <ToolsCard order={7} />
-              <ClockCard order={8} />
 
               <ContactCard order={10} onToast={showToast} />
               <BookingCard order={11} />
