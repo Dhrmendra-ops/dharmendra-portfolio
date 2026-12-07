@@ -8,7 +8,6 @@ import {
   Layers3,
   Mail,
   Moon,
-  MousePointer2,
   PanelsTopLeft,
   PenTool,
   Plane,
@@ -16,16 +15,13 @@ import {
 } from 'lucide-react';
 import {
   CSSProperties,
-  PointerEvent as ReactPointerEvent,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { PORTFOLIO_CONTENT, PortfolioProject } from '../../data/portfolioContent';
-import { CaseStudyPage } from './CaseStudyPage';
-import { ProjectVisual } from './ProjectVisual';
+import { PORTFOLIO_CONTENT } from '../../data/portfolioContent';
 
 type RevealStyle = CSSProperties & { '--reveal-order': number };
 
@@ -61,82 +57,6 @@ function useReveal<T extends HTMLElement>(order: number) {
 }
 
 const TOOL_ICONS = [Figma, Image, PenTool, AudioLines, PanelsTopLeft, Layers3];
-const STATUS_CLASS: Record<string, string> = {
-  Shipped: 'status-badge--shipped',
-  'In Progress': 'status-badge--progress',
-  Concept: 'status-badge--concept',
-};
-
-function StatusBadge({ status }: { status: PortfolioProject['status'] }) {
-  return (
-    <span className={`status-badge ${STATUS_CLASS[status]}`}>
-      <i aria-hidden="true" /> {status}
-    </span>
-  );
-}
-
-function ProjectCard({
-  project,
-  order,
-  returning,
-  reducedMotion,
-  onOpen,
-}: {
-  project: PortfolioProject;
-  order: number;
-  returning: boolean;
-  reducedMotion: boolean;
-  onOpen: (project: PortfolioProject, card: HTMLButtonElement) => void;
-}) {
-  const reveal = useReveal<HTMLButtonElement>(order);
-
-  const movePointer = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (reducedMotion) return;
-    const card = event.currentTarget;
-    const bounds = card.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    card.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`);
-    card.style.setProperty('--tilt-y', `${(x - 0.5) * 6}deg`);
-    card.style.setProperty('--cursor-x', `${event.clientX - bounds.left}px`);
-    card.style.setProperty('--cursor-y', `${event.clientY - bounds.top}px`);
-  };
-
-  const resetPointer = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    event.currentTarget.style.setProperty('--tilt-x', '0deg');
-    event.currentTarget.style.setProperty('--tilt-y', '0deg');
-  };
-
-  return (
-    <button
-      ref={reveal.ref}
-      style={reveal.style}
-      className={`bento-card project-card project-card--${project.visual} ${reveal.className}${returning ? ' project-card--returning' : ''}`}
-      data-reduced-motion={reducedMotion}
-      data-project-id={project.id}
-      type="button"
-      aria-label={`View ${project.title} case study`}
-      onClick={(event) => onOpen(project, event.currentTarget)}
-      onPointerMove={movePointer}
-      onPointerLeave={resetPointer}
-    >
-      <ProjectVisual project={project} />
-      <div className="project-card__topline">
-        <span className="project-card__category">{project.category} <span>·</span> {project.year}</span>
-        <StatusBadge status={project.status} />
-      </div>
-      <div className="project-card__caption">
-        <span className="project-card__title">{project.title}</span>
-        <span className="project-card__tagline">{project.tagline}</span>
-      </div>
-      <span className="project-card__open" aria-hidden="true">
-        <ArrowUpRight size={17} />
-      </span>
-      <span className="project-hover-cursor" aria-hidden="true"><MousePointer2 size={13} /> View project</span>
-    </button>
-  );
-}
-
 function LocationCard({ order }: { order: number }) {
   const reveal = useReveal<HTMLElement>(order);
   return (
@@ -349,20 +269,11 @@ function BookingCard({ order }: { order: number }) {
 export function BentoPortfolio() {
   const reducedMotion = useReducedMotion();
   const [darkMode, setDarkMode] = useState(false);
-  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
-  const [returningProjectId, setReturningProjectId] = useState<string | null>(null);
   const [toast, setToast] = useState('');
   const [wordIndex, setWordIndex] = useState(0);
   const heroReveal = useReveal<HTMLElement>(3);
   const aboutReveal = useReveal<HTMLElement>(0);
   const toastTimer = useRef<number | null>(null);
-  const activeSourceProjectId = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (activeProject || !activeSourceProjectId.current) return;
-    document.querySelector<HTMLButtonElement>(`[data-project-id="${activeSourceProjectId.current}"]`)?.focus();
-    activeSourceProjectId.current = null;
-  }, [activeProject]);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -373,13 +284,11 @@ export function BentoPortfolio() {
   }, [reducedMotion]);
 
   useEffect(() => {
-    document.title = activeProject
-      ? `${activeProject.title} — ${PORTFOLIO_CONTENT.name}`
-      : 'Dharmendra — Independent UI/UX & Visual Designer';
+    document.title = 'Dharmendra — Independent UI/UX & Visual Designer';
     return () => {
       document.title = 'Dharmendra — Independent UI/UX & Visual Designer';
     };
-  }, [activeProject]);
+  }, []);
 
   useEffect(() => () => {
     if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
@@ -391,50 +300,6 @@ export function BentoPortfolio() {
     toastTimer.current = window.setTimeout(() => setToast(''), 2600);
   }, []);
 
-  const withTransition = useCallback((callback: () => void) => {
-    if (reducedMotion || typeof document.startViewTransition !== 'function') {
-      callback();
-      return;
-    }
-    document.startViewTransition(callback);
-  }, [reducedMotion]);
-
-  const openProject = useCallback((project: PortfolioProject, card: HTMLButtonElement) => {
-    activeSourceProjectId.current = project.id;
-    card.classList.add('project-card--shared-source');
-    setReturningProjectId(null);
-    withTransition(() => {
-      setActiveProject(project);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    });
-  }, [withTransition]);
-
-  const closeProject = useCallback((_source: HTMLElement) => {
-    const currentProjectId = activeProject?.id;
-    setReturningProjectId(currentProjectId ?? null);
-    withTransition(() => {
-      setActiveProject(null);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    });
-    if (!reducedMotion && typeof document.startViewTransition === 'function') {
-      window.setTimeout(() => setReturningProjectId(null), 800);
-    } else {
-      setReturningProjectId(null);
-    }
-  }, [activeProject, reducedMotion, withTransition]);
-
-  const nextProject = useCallback((project: PortfolioProject, _source: HTMLElement) => {
-    withTransition(() => {
-      setActiveProject(project);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    });
-  }, [withTransition]);
-
-  const activeIndex = activeProject
-    ? PORTFOLIO_CONTENT.projects.findIndex((project) => project.id === activeProject.id)
-    : -1;
-  const nextProjectData = PORTFOLIO_CONTENT.projects[(activeIndex + 1) % PORTFOLIO_CONTENT.projects.length];
-
   return (
     <div className={`portfolio-shell${darkMode ? ' portfolio-shell--dark' : ''}`}>
       <header className="site-header">
@@ -442,34 +307,21 @@ export function BentoPortfolio() {
           className="brand-mark"
           href="#home"
           aria-label={`${PORTFOLIO_CONTENT.name} home`}
-          onClick={activeProject ? (event) => {
-            event.preventDefault();
-            closeProject(event.currentTarget);
-          } : undefined}
         >
           <span className="brand-symbol">d.</span>
           <span className="brand-name">{PORTFOLIO_CONTENT.name}<small>DESIGNER / ART DIRECTOR</small></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
-          <a href={activeProject ? '#case-work' : '#work'}>Work <span>03</span></a>
-          <a href={activeProject ? '#case-about' : '#about'}>About</a>
-          <a href={activeProject ? '#case-contact' : '#contact'}>Contact</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </nav>
         <a className="availability-pill" href={`mailto:${PORTFOLIO_CONTENT.email}`}>
           <span className="availability-dot" /> Open to work
         </a>
       </header>
 
-      {activeProject ? (
-        <CaseStudyPage
-          project={activeProject}
-          nextProject={nextProjectData}
-          onBack={closeProject}
-          onNext={nextProject}
-        />
-      ) : (
-        <>
-          <main className="portfolio-main" id="home">
+      <main className="portfolio-main" id="home">
             <section className="bento-grid" id="work" aria-label="Portfolio overview">
               <article
                 ref={aboutReveal.ref}
@@ -488,8 +340,6 @@ export function BentoPortfolio() {
               <LocationCard order={1} />
 
               <ThemeCard order={2} darkMode={darkMode} onToggle={() => setDarkMode((value) => !value)} />
-
-              <ProjectCard project={PORTFOLIO_CONTENT.projects[0]} order={4} returning={returningProjectId === PORTFOLIO_CONTENT.projects[0].id} reducedMotion={reducedMotion} onOpen={openProject} />
 
               <article ref={heroReveal.ref} style={heroReveal.style} className={`bento-card hero-card ${heroReveal.className}`}>
                 <span className="hero-card__mark" aria-hidden="true">d<span>.</span></span>
@@ -510,13 +360,9 @@ export function BentoPortfolio() {
                 <span className="hero-card__decor" aria-hidden="true">✳</span>
               </article>
 
-              <ProjectCard project={PORTFOLIO_CONTENT.projects[1]} order={5} returning={returningProjectId === PORTFOLIO_CONTENT.projects[1].id} reducedMotion={reducedMotion} onOpen={openProject} />
-
               <AIToolsCard order={6} />
               <ToolsCard order={7} />
               <ClockCard order={8} />
-
-              <ProjectCard project={PORTFOLIO_CONTENT.projects[2]} order={9} returning={returningProjectId === PORTFOLIO_CONTENT.projects[2].id} reducedMotion={reducedMotion} onOpen={openProject} />
 
               <ContactCard order={10} onToast={showToast} />
               <BookingCard order={11} />
@@ -527,8 +373,6 @@ export function BentoPortfolio() {
             <span>Made with curiosity, in India.</span>
             <a href="#home">Back to top ↑</a>
           </footer>
-        </>
-      )}
 
       {toast && <div className="toast-message" role="status" aria-live="polite">{toast}</div>}
     </div>

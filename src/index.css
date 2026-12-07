@@ -74,14 +74,6 @@ video {
   max-width: 100%;
 }
 
-.ice-on-fire-site {
-  overflow: clip;
-  background:
-    radial-gradient(ellipse at 2% 16%, rgb(91 18 15 / 12%), transparent 29rem),
-    radial-gradient(ellipse at 96% 49%, rgb(74 17 17 / 9%), transparent 30rem),
-    var(--ink);
-}
-
 .section {
   width: min(1190px, calc(100% - 72px));
   margin-inline: auto;
@@ -2966,10 +2958,10 @@ video {
   display: grid;
   grid-template-areas:
     "about location theme ice"
-    "hero hero madhusala ice"
-    "hero hero madhusala tools"
-    "clock ai-tools sarkar contact"
-    "booking booking sarkar contact";
+    "about location theme ai-tools"
+    "hero hero clock ai-tools"
+    "hero hero tools contact"
+    "booking booking booking contact";
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: minmax(168px, auto);
   gap: 16px;
@@ -3209,18 +3201,6 @@ video {
 
 .project-card:hover {
   transform: perspective(800px) translateY(-5px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-}
-
-.project-card[data-project-id="ice-on-fire"] {
-  grid-area: ice;
-}
-
-.project-card[data-project-id="madhusala"] {
-  grid-area: madhusala;
-}
-
-.project-card[data-project-id="sarkar-regal"] {
-  grid-area: sarkar;
 }
 
 .project-visual {
@@ -4382,9 +4362,6 @@ video {
   font-weight: 700;
 }
 
-.case-live-experience > .ice-on-fire-site {
-  width: 100%;
-}
 
 .next-project-card {
   display: flex;
@@ -4479,23 +4456,12 @@ video {
   .bento-grid {
     grid-template-areas:
       "hero hero"
-      "ice madhusala"
       "about location"
       "theme ai-tools"
       "tools clock"
-      "sarkar contact"
-      "booking booking";
+      "booking contact";
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: minmax(190px, auto);
-  }
-
-  .project-card[data-project-id="ice-on-fire"] {
-    min-height: 280px;
-  }
-
-  .project-card[data-project-id="madhusala"],
-  .project-card[data-project-id="sarkar-regal"] {
-    min-height: 280px;
   }
 
   .hero-card {
@@ -4542,15 +4508,12 @@ video {
   .bento-grid {
     grid-template-areas:
       "hero"
-      "ice"
       "about"
       "location"
       "theme"
-      "madhusala"
       "ai-tools"
       "tools"
       "clock"
-      "sarkar"
       "contact"
       "booking";
     grid-template-columns: minmax(0, 1fr);
@@ -4576,12 +4539,6 @@ video {
   .hero-card__services {
     max-width: 85%;
     line-height: 1.6;
-  }
-
-  .project-card[data-project-id="ice-on-fire"],
-  .project-card[data-project-id="madhusala"],
-  .project-card[data-project-id="sarkar-regal"] {
-    min-height: 300px;
   }
 
   .about-card {
