@@ -15,7 +15,7 @@ import { createPortal } from 'react-dom';
 type Project = {
   name: string;
   category: string;
-  art: 'soniq' | 'ice' | 'sarkar' | 'madhusala';
+  art: 'soniq' | 'ice' | 'noire' | 'madhusala';
   posterText: string;
 };
 
@@ -26,7 +26,7 @@ const hasFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fin
 const PROJECTS: Project[] = [
   { name: 'SONIQ', category: 'Product campaign', art: 'soniq', posterText: 'HEAR BEYOND.' },
   { name: 'Ice on Fire', category: 'Food poster', art: 'ice', posterText: 'HOT MEETS COLD' },
-  { name: 'Sarkar Regal', category: 'Fragrance visual', art: 'sarkar', posterText: 'SCENT OF PRESENCE' },
+  { name: 'NOIRE Perfume', category: 'Luxury fragrance identity', art: 'noire', posterText: 'QUIET CONFIDENCE' },
   { name: 'Madhusala', category: 'Restaurant branding', art: 'madhusala', posterText: 'MADHUSALA' },
 ];
 
@@ -37,7 +37,14 @@ function ProjectArtwork({ project }: { project: Project }) {
       <div className="work-poster__art" aria-hidden="true">
         {project.art === 'soniq' && <span className="soniq-orbit" />}
         {project.art === 'ice' && <span className="ice-mark"><span>ICE</span><i>×</i><span>FIRE</span></span>}
-        {project.art === 'sarkar' && <span className="sarkar-bottle"><i /><b /></span>}
+        {project.art === 'noire' && (
+          <img
+            className="noire-poster-image"
+            src="/assets/noire-packaging.png"
+            alt=""
+            loading="lazy"
+          />
+        )}
         {project.art === 'madhusala' && <span className="madhusala-seal">M</span>}
       </div>
       <strong className="work-poster__title">{project.posterText}</strong>

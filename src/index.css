@@ -3731,15 +3731,28 @@ video {
 }
 
 .hero-work--ice .hero-work__image,
-.hero-work--sarkar .hero-work__image {
+.hero-work--noire .hero-work__image {
   border-color: rgb(107 102 94 / 40%);
   background: rgb(22 19 17 / 2%);
 }
 
-.hero-work--sarkar {
+.hero-work--noire {
   transform: translateY(-3px) rotate(-.75deg);
   background: var(--portfolio-card);
   color: var(--portfolio-text);
+}
+
+.hero-work--noire .hero-work__image {
+  overflow: hidden;
+  border-style: solid;
+  background: #080807;
+}
+
+.hero-work--noire .hero-work__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .hero-marquee {
@@ -3984,48 +3997,35 @@ video {
   line-height: 1;
 }
 
-.work-poster--sarkar {
-  background: var(--accent);
-  color: var(--accent-contrast);
+.work-poster--noire {
+  overflow: hidden;
+  background: #0b0908;
+  color: #fff;
 }
 
-.work-poster--sarkar .work-poster__overline {
-  color: var(--accent-contrast);
+.work-poster--noire .work-poster__overline {
+  z-index: 3;
+  color: #fff;
 }
 
-.sarkar-bottle {
-  position: relative;
-  display: flex;
-  width: 34%;
-  height: 56%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid color-mix(in srgb, var(--accent-contrast) 78%, transparent);
-  border-radius: 10px 10px 22px 22px;
-  background: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--accent-contrast) 8%, transparent),
-    color-mix(in srgb, var(--accent-contrast) 15%, transparent),
-    color-mix(in srgb, var(--accent-contrast) 5%, transparent)
-  );
-  box-shadow: 0 14px 35px color-mix(in srgb, var(--text) 25%, transparent);
+.work-poster--noire .work-poster__art {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-.sarkar-bottle i {
-  position: absolute;
-  top: -13%;
-  width: 40%;
-  height: 14%;
-  border: 1px solid color-mix(in srgb, var(--accent-contrast) 78%, transparent);
-  border-radius: 3px;
-  background: var(--accent);
+.work-poster--noire .work-poster__title {
+  z-index: 3;
+  color: #fff;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 70%);
 }
 
-.sarkar-bottle b {
-  width: 72%;
-  height: 26%;
-  border: 1px solid color-mix(in srgb, var(--accent-contrast) 65%, transparent);
+.noire-poster-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .madhusala-seal {
@@ -5079,7 +5079,7 @@ video {
     gap: 28px 20px;
   }
 
-  .hero-work--sarkar {
+  .hero-work--noire {
     grid-column: 1 / -1;
     width: 70%;
     height: 230px;
@@ -5098,7 +5098,7 @@ video {
     transform: translateY(4px) rotate(1deg);
   }
 
-  .hero-work--sarkar {
+  .hero-work--noire {
     transform: rotate(-.75deg);
   }
 
