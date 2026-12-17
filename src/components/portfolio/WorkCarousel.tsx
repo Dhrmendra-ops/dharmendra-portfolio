@@ -10,44 +10,69 @@ import {
   useRef,
   useState,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { createPortal } from 'react-dom';
+import { NOIRE_CASE_STUDY } from '../../data/noireCaseStudy';
+import { NoireCaseStudy } from './NoireCaseStudy';
 
 type Project = {
   name: string;
   category: string;
-  art: 'soniq' | 'ice' | 'noire' | 'madhusala';
+  art: 'soniq' | 'ice' | 'sarkar' | 'madhusala' | 'noire';
   posterText: string;
+  coverImage?: string;
+  coverAlt?: string;
+  badge?: string;
 };
 
-type CursorMode = 'dot' | 'drag' | 'view';
+type CursorMode = 'dot' | 'drag' | 'view' | 'view-project';
 
 const hasFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const PROJECTS: Project[] = [
   { name: 'SONIQ', category: 'Product campaign', art: 'soniq', posterText: 'HEAR BEYOND.' },
   { name: 'Ice on Fire', category: 'Food poster', art: 'ice', posterText: 'HOT MEETS COLD' },
-  { name: 'NOIRE Perfume', category: 'Luxury fragrance identity', art: 'noire', posterText: 'QUIET CONFIDENCE' },
+  { name: 'Sarkar Regal', category: 'Fragrance visual', art: 'sarkar', posterText: 'SCENT OF PRESENCE' },
   { name: 'Madhusala', category: 'Restaurant branding', art: 'madhusala', posterText: 'MADHUSALA' },
+  NOIRE_CASE_STUDY.project,
 ];
 
-function ProjectArtwork({ project }: { project: Project }) {
+function ProjectArtwork({ project, sharedTransition = false }: { project: Project; sharedTransition?: boolean }) {
   return (
-    <div className={`work-poster work-poster--${project.art}`} role="img" aria-label={`${project.name} poster artwork`}>
-      <span className="work-poster__overline">{project.category}</span>
-      <div className="work-poster__art" aria-hidden="true">
-        {project.art === 'soniq' && <span className="soniq-orbit" />}
-        {project.art === 'ice' && <span className="ice-mark"><span>ICE</span><i>×</i><span>FIRE</span></span>}
-        {project.art === 'noire' && (
-          <img
-            className="noire-poster-image"
-            src="/assets/noire-packaging.png"
-            alt=""
-            loading="lazy"
-          />
-        )}
-        {project.art === 'madhusala' && <span className="madhusala-seal">M</span>}
-      </div>
-      <strong className="work-poster__title">{project.posterText}</strong>
+    <div
+      className={`work-poster work-poster--${project.art}`}
+      role="img"
+      aria-label={project.art === 'noire' ? `${project.name}: ${project.coverAlt}` : `${project.name} poster artwork`}
+    >
+      {project.art === 'noire' ? (
+        <>
+          {project.coverImage && (
+            <img
+              className={`noire-poster-image${sharedTransition ? ' noire-shared-image' : ''}`}
+              src={project.coverImage}
+              alt=""
+              loading="lazy"
+            />
+          )}
+          <div className="noire-poster-shade" />
+          <span className="noire-card-badge">{project.badge}</span>
+          <div className="noire-poster-copy">
+            <strong>{project.name}</strong>
+            <span>{project.category}</span>
+          </div>
+        </>
+      ) : (
+        <>
+          <span className="work-poster__overline">{project.category}</span>
+          <div className="work-poster__art" aria-hidden="true">
+            {project.art === 'soniq' && <span className="soniq-orbit" />}
+            {project.art === 'ice' && <span className="ice-mark"><span>ICE</span><i>×</i><span>FIRE</span></span>}
+            {project.art === 'sarkar' && <span className="sarkar-bottle"><i /><b /></span>}
+            {project.art === 'madhusala' && <span className="madhusala-seal">M</span>}
+          </div>
+          <strong className="work-poster__title">{project.posterText}</strong>
+        </>
+      )}
     </div>
   );
 }
@@ -56,10 +81,12 @@ function WorkCard({
   project,
   index,
   onOpen,
+  sharedTransition,
 }: {
   project: Project;
   index: number;
   onOpen: (index: number, element: HTMLElement, detail: number) => void;
+  sharedTransition: boolean;
 }) {
   const openFromClick = (event: MouseEvent<HTMLElement>) =>
     onOpen(index, event.currentTarget, event.detail);
@@ -79,7 +106,7 @@ function WorkCard({
       onClick={openFromClick}
       onKeyDown={openFromKeyboard}
     >
-      <ProjectArtwork project={project} />
+      <ProjectArtwork project={project} sharedTransition={sharedTransition} />
       <div className="work-card__caption">
         <span className="work-card__index">{String(index + 1).padStart(2, '0')}</span>
         <h3>{project.name}</h3>
@@ -231,10 +258,22 @@ export function WorkCarousel() {
     });
   }, []);
 
+  const setProjectWithTransition = (index: number | null) => {
+    const update = () => flushSync(() => setSelectedProject(index));
+    if (
+      document.startViewTransition &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.startViewTransition(update);
+    } else {
+      update();
+    }
+  };
+
   const openProject = (index: number, element: HTMLElement) => {
     returnFocusRef.current = element;
     setCursorVisible(false);
-    setSelectedProject(index);
+    setProjectWithTransition(index);
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -308,7 +347,8 @@ export function WorkCarousel() {
 
   const handleCardEnter = (event: PointerEvent<HTMLDivElement>) => {
     if (!hasFinePointer() || draggingRef.current) return;
-    setCursorMode('view');
+    const index = Number(event.currentTarget.querySelector<HTMLElement>('.work-card')?.dataset.projectIndex);
+    setCursorMode(PROJECTS[index]?.art === 'noire' ? 'view-project' : 'view');
     animateCardHover(event.currentTarget.querySelector<HTMLElement>('.work-card'));
   };
 
@@ -407,8 +447,24 @@ export function WorkCarousel() {
     const handleKeyDown = (event: WindowEventMap['keydown']) => {
       if (event.key === 'Escape') setSelectedProject(null);
       if (event.key === 'Tab') {
-        event.preventDefault();
-        closeButtonRef.current?.focus();
+        const caseStudy = document.querySelector<HTMLElement>('.noire-case-study');
+        const dialog =
+          caseStudy?.querySelector<HTMLElement>('.noire-lightbox__dialog') ??
+          caseStudy ??
+          document.querySelector<HTMLElement>('.work-modal__dialog');
+        const focusable = dialog?.querySelectorAll<HTMLElement>('button:not([disabled])');
+        const first = focusable?.[0];
+        const last = focusable?.[focusable.length - 1];
+        if (!first || !last) {
+          event.preventDefault();
+          closeButtonRef.current?.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -476,6 +532,7 @@ export function WorkCarousel() {
                 <WorkCard
                   project={project}
                   index={index}
+                  sharedTransition={selectedProject === null}
                   onOpen={(projectIndex, element, detail) => {
                     if (detail > 0 && pointerClickHandledRef.current) {
                       pointerClickHandledRef.current = false;
@@ -496,19 +553,31 @@ export function WorkCarousel() {
       {createPortal(
         <div
           ref={cursorRef}
-          className={`work-cursor${cursorVisible ? ' is-visible' : ''}${cursorMode !== 'dot' ? ' is-active' : ''}`}
+          className={`work-cursor${cursorVisible ? ' is-visible' : ''}${cursorMode !== 'dot' ? ' is-active' : ''}${cursorMode === 'view-project' ? ' work-cursor--project' : ''}`}
           aria-hidden="true"
         >
-          <span>{cursorMode === 'dot' ? '' : cursorMode}</span>
+          <span>{cursorMode === 'dot' ? '' : cursorMode === 'view-project' ? NOIRE_CASE_STUDY.project.cursorLabel : cursorMode}</span>
         </div>,
         document.body
       )}
-      {selected && createPortal(
+      {selected?.art === 'noire' && createPortal(
+        <NoireCaseStudy
+          closeButtonRef={closeButtonRef}
+          onClose={() => setProjectWithTransition(null)}
+          onNextProject={() => {
+            const nextCard = trackRef.current?.querySelector<HTMLElement>('.work-card[data-project-index="1"]');
+            if (nextCard) returnFocusRef.current = nextCard;
+            setSelectedProject(nextCard ? 1 : null);
+          }}
+        />,
+        document.body
+      )}
+      {selected && selected.art !== 'noire' && createPortal(
         <div
           className="work-modal"
           role="presentation"
           onClick={(event) => {
-            if (event.target === event.currentTarget) setSelectedProject(null);
+            if (event.target === event.currentTarget) setProjectWithTransition(null);
           }}
         >
           <section
@@ -522,7 +591,7 @@ export function WorkCarousel() {
               className="work-modal__close"
               type="button"
               aria-label="Close project details"
-              onClick={() => setSelectedProject(null)}
+              onClick={() => setProjectWithTransition(null)}
             >
               <X size={19} aria-hidden="true" />
             </button>

@@ -270,12 +270,10 @@ export function BentoPortfolio() {
                     <div className="hero-work__image" role="img" aria-label="Ice on Fire poster image slot" />
                     <strong>HOT<br />MEETS COLD</strong>
                   </article>
-                  <article className="hero-work hero-work--noire" aria-label="NOIRE Perfume brand project">
-                    <span className="collage-eyebrow">NOIRE PERFUME</span>
-                    <div className="hero-work__image" role="img" aria-label="NOIRE perfume packaging">
-                      <img src="/assets/noire-hand-perfume.png" alt="" loading="lazy" />
-                    </div>
-                    <strong>QUIET<br />CONFIDENCE</strong>
+                  <article className="hero-work hero-work--sarkar" aria-label="Sarkar Regal perfume visual">
+                    <span className="collage-eyebrow">SARKAR REGAL</span>
+                    <div className="hero-work__image" role="img" aria-label="Sarkar Regal perfume image slot" />
+                    <strong>SCENT OF<br />PRESENCE</strong>
                   </article>
                 </div>
               </section>
