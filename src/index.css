@@ -5392,84 +5392,23 @@ video {
   background: linear-gradient(180deg, #000 0%, #210501 52%, #000 100%);
 }
 
-.noire-hero__image,
-.noire-hero__shade {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 .noire-hero__image {
-  z-index: -2;
-  object-fit: cover;
-  opacity: .43;
-}
-
-.noire-hero__shade {
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% 43%, rgb(74 10 4 / 20%), transparent 48%),
-    linear-gradient(180deg, #000 0%, rgb(30 3 0 / 48%) 34%, rgb(74 10 4 / 48%) 65%, #000 100%);
-}
-
-.noire-hero__content {
-  display: grid;
-  justify-items: center;
-  padding: 80px 24px;
-  text-align: center;
-}
-
-.noire-logo {
-  display: grid;
-  justify-items: center;
-  color: #fff;
-  animation: noire-logo-fade 1s .12s both cubic-bezier(.2, .7, .2, 1);
-}
-
-.noire-logo__mark {
-  display: block;
-  width: clamp(112px, 18vw, 208px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 900px);
   height: auto;
-  overflow: visible;
-}
-
-.noire-logo__mark path {
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
-  stroke-width: 3.2;
-}
-
-.noire-logo__wordmark {
-  margin-top: -5px;
-  font-family: var(--heading);
-  font-size: clamp(33px, 6vw, 72px);
-  font-weight: 300;
-  letter-spacing: .075em;
-  line-height: 1;
-}
-
-.noire-logo__descriptor {
-  margin-top: 9px;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  letter-spacing: .32em;
-}
-
-.noire-hero__tagline {
-  margin-top: 26px;
-  color: rgb(245 237 227 / 78%);
-  font-size: clamp(11px, 1.4vw, 14px);
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  animation: noire-logo-fade .8s 1.85s both;
+  max-width: 100%;
+  transform: translate(-50%, -50%);
+  object-position: center;
+  object-fit: contain;
+  z-index: 0;
 }
 
 .noire-hero__index,
 .noire-hero__scroll {
   position: absolute;
+  z-index: 1;
   bottom: 32px;
   color: rgb(245 237 227 / 60%);
   font-size: 9px;
@@ -5939,17 +5878,6 @@ video {
   transform: translate3d(0, 0, 0);
 }
 
-@keyframes noire-logo-fade {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes noire-marquee {
   to {
     transform: translateX(-50%);
@@ -6021,7 +5949,7 @@ video {
   }
 
   .noire-hero__image {
-    object-position: 54% center;
+    width: 100vw;
   }
 
   .noire-hero__scroll {

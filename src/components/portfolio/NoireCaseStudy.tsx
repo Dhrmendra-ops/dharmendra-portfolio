@@ -8,25 +8,6 @@ interface NoireCaseStudyProps {
   onNextProject: () => void;
 }
 
-function NoireSymbol() {
-  return (
-    <svg className="noire-logo__mark" viewBox="0 0 180 220" aria-hidden="true">
-      <path className="noire-logo__cap" d="M78 12h24v28H78z M72 46h36 M68 54h44v15H68z" />
-      <path className="noire-logo__symbol" d="M69 72 34 119l55 82 57-69-34-60M48 99l47 79 39-58" />
-    </svg>
-  );
-}
-
-function NoireLogo() {
-  return (
-    <div className="noire-logo" role="img" aria-label={NOIRE_CASE_STUDY.project.logoAlt}>
-      <NoireSymbol />
-      <span className="noire-logo__wordmark">{NOIRE_CASE_STUDY.project.name}</span>
-      <span className="noire-logo__descriptor">{NOIRE_CASE_STUDY.hero.descriptor}</span>
-    </div>
-  );
-}
-
 export function NoireCaseStudy({
   closeButtonRef,
   onClose,
@@ -153,15 +134,10 @@ export function NoireCaseStudy({
         <section className="noire-hero" aria-labelledby="noire-case-title">
           <img
             className="noire-hero__image noire-shared-image"
-            src={NOIRE_CASE_STUDY.project.coverImage}
-            alt={NOIRE_CASE_STUDY.project.coverAlt}
+            src="/assets/noire-original-logo.png"
+            alt={NOIRE_CASE_STUDY.project.logoAlt}
           />
-          <div className="noire-hero__shade" />
-          <div className="noire-hero__content">
-            <NoireLogo />
-            <span className="noire-hero__tagline">{NOIRE_CASE_STUDY.hero.subtitle}</span>
-            <h1 id="noire-case-title" className="sr-only">{NOIRE_CASE_STUDY.project.name} — {NOIRE_CASE_STUDY.project.category}</h1>
-          </div>
+          <h1 id="noire-case-title" className="sr-only">{NOIRE_CASE_STUDY.project.name} — {NOIRE_CASE_STUDY.project.category}</h1>
           <span className="noire-hero__index">{NOIRE_CASE_STUDY.hero.index}</span>
           <span className="noire-hero__scroll">{NOIRE_CASE_STUDY.scrollPrompt} <i /></span>
         </section>
