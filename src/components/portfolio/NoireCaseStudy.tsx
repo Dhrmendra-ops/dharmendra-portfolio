@@ -17,39 +17,13 @@ function NoireSymbol() {
   );
 }
 
-function NoireLogo({ compact = false }: { compact?: boolean }) {
+function NoireLogo() {
   return (
-    <div
-      className={`noire-logo${compact ? ' noire-logo--compact' : ''}`}
-      role="img"
-      aria-label={NOIRE_CASE_STUDY.project.logoAlt}
-    >
+    <div className="noire-logo" role="img" aria-label={NOIRE_CASE_STUDY.project.logoAlt}>
       <NoireSymbol />
       <span className="noire-logo__wordmark">{NOIRE_CASE_STUDY.project.name}</span>
       <span className="noire-logo__descriptor">{NOIRE_CASE_STUDY.hero.descriptor}</span>
     </div>
-  );
-}
-
-function ConstructionArtwork({ step, alt }: { step: number; alt: string }) {
-  if (step === 2) {
-    return <NoireLogo compact />;
-  }
-
-  if (step === 1) {
-    return (
-      <svg className="noire-construction__drawing noire-construction__drawing--n" viewBox="0 0 220 250" role="img" aria-label={alt}>
-        <path className="noire-construction__line" d="M47 61 19 108l73 119 110-126-36-68" />
-        <path className="noire-construction__line noire-construction__line--delay" d="m44 83 77 119 52-83" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg className="noire-construction__drawing" viewBox="0 0 220 250" role="img" aria-label={alt}>
-      <path className="noire-construction__line" d="M88 18h44v35H88zM80 61h60M66 74h88v23H66zM69 99 24 153l75 82 101-83-49-53" />
-      <path className="noire-construction__line noire-construction__line--delay" d="M69 108c-9 45 4 87 30 127m52-136c28 37 31 79 18 115" />
-    </svg>
   );
 }
 
@@ -62,7 +36,6 @@ export function NoireCaseStudy({
   const lightboxCloseRef = useRef<HTMLButtonElement>(null);
   const lightboxTriggerRef = useRef<HTMLButtonElement | null>(null);
   const lightboxOpenRef = useRef(false);
-  const [activeStep, setActiveStep] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -89,23 +62,6 @@ export function NoireCaseStudy({
       revealItems.forEach((item) => observer.observe(item));
     }
 
-    const markers = Array.from(scroller.querySelectorAll<HTMLElement>('[data-step-marker]'));
-    let stepObserver: IntersectionObserver | null = null;
-    if ('IntersectionObserver' in window) {
-      stepObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            if (entry.target instanceof HTMLElement) setActiveStep(Number(entry.target.dataset.stepMarker));
-          });
-        },
-        { root: scroller, threshold: 0.5 }
-      );
-      markers.forEach((marker) => stepObserver?.observe(marker));
-    } else {
-      setActiveStep(NOIRE_CASE_STUDY.construction.steps.length - 1);
-    }
-
     const parallaxImages = reducedMotion
       ? []
       : Array.from(scroller.querySelectorAll<HTMLElement>('[data-parallax]'));
@@ -127,7 +83,6 @@ export function NoireCaseStudy({
     }
 
     return () => {
-      stepObserver?.disconnect();
       revealObserver?.disconnect();
       scroller.removeEventListener('scroll', updateParallax);
       window.cancelAnimationFrame(frame);
@@ -252,56 +207,6 @@ export function NoireCaseStudy({
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="noire-construction noire-section-wrap" aria-labelledby="noire-construction-title">
-          <div className="noire-section-heading" data-noire-reveal>
-            <span className="noire-eyebrow">{NOIRE_CASE_STUDY.sections.constructionEyebrow}</span>
-            <h2 id="noire-construction-title">{NOIRE_CASE_STUDY.sections.constructionTitle}</h2>
-          </div>
-          <div className="noire-construction__sequence">
-            <div className="noire-construction__sticky">
-              <div className="noire-construction__scene">
-                <div className={`noire-construction__art noire-construction__art--step-${activeStep + 1}`}>
-                  <ConstructionArtwork step={activeStep} alt={NOIRE_CASE_STUDY.construction.steps[activeStep].alt} />
-                </div>
-                <div className="noire-construction__caption" aria-live="polite">
-                  <span>{NOIRE_CASE_STUDY.construction.steps[activeStep].title}</span>
-                  <p>{NOIRE_CASE_STUDY.construction.steps[activeStep].caption}</p>
-                </div>
-                <span className="noire-construction__counter">0{activeStep + 1} <i>/</i> 03</span>
-                <figure className="noire-construction__reference">
-                  <img src={NOIRE_CASE_STUDY.construction.sourceImage} alt={NOIRE_CASE_STUDY.construction.sourceAlt} loading="lazy" />
-                  <figcaption>{NOIRE_CASE_STUDY.construction.sourceCaption}</figcaption>
-                </figure>
-                {activeStep === 2 && (
-                  <figure className="noire-construction__final-reference">
-                    <img src={NOIRE_CASE_STUDY.construction.finalImage} alt={NOIRE_CASE_STUDY.construction.finalAlt} loading="lazy" />
-                    <figcaption>{NOIRE_CASE_STUDY.construction.finalCaption}</figcaption>
-                  </figure>
-                )}
-              </div>
-            </div>
-            <div className="noire-construction__markers" aria-hidden="true">
-              {NOIRE_CASE_STUDY.construction.steps.map((step, index) => (
-                <div className="noire-construction__marker" data-step-marker={index} key={step.title} />
-              ))}
-            </div>
-          </div>
-          <aside className="noire-small-mark" data-noire-reveal>
-            <div>
-              <span className="noire-eyebrow">{NOIRE_CASE_STUDY.construction.smallMarkTitle}</span>
-              <p>{NOIRE_CASE_STUDY.construction.smallMarkText}</p>
-            </div>
-            <div className="noire-small-mark__sizes" aria-label={NOIRE_CASE_STUDY.construction.smallMarkAlt}>
-              {[24, 48, 96].map((size) => (
-                <span key={size}>
-                  <i style={{ width: size, height: size }}><NoireSymbol /></i>
-                  <small>{size}px</small>
-                </span>
-              ))}
-            </div>
-          </aside>
         </section>
 
         <section className="noire-icon-meaning noire-section-wrap" aria-labelledby="noire-icon-title">
